@@ -1,0 +1,60 @@
+# Maven build output
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Compiled Java artifacts
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# IDE-specific files
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated/
+.apt_generated_tests/
+*.swp
+*.swo
+.github/modernize/
+
+# Environment variables, credentials, API keys & secrets
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+*.keystore
+*credentials*
+*secret*
+
+# Logs & temporary verification flags
+*.log
+*.flag
+
+# OS-generated files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini

@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+
+<StackPane fx:id="rootPane" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oslabx.LinuxController"
+           prefWidth="1200" prefHeight="700"
+           styleClass="root-pane, linux-env-root">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LAYER 1: Official Linux Kali Dragon Dark Background
+         ═══════════════════════════════════════════════════════════════ -->
+    <ImageView fx:id="bgImageView" fitWidth="1200" fitHeight="700"
+               preserveRatio="false" smooth="true"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LAYER 2: Deep Crimson / Shadow Vignette Overlay
+         ═══════════════════════════════════════════════════════════════ -->
+    <Pane mouseTransparent="true" styleClass="linux-bg-overlay"
+          prefWidth="1200" prefHeight="700"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LAYER 3: Foreground Interactive Workspace Layout
+         ═══════════════════════════════════════════════════════════════ -->
+    <VBox alignment="TOP_CENTER" prefWidth="1200" prefHeight="700" spacing="0">
+
+        <!-- ───────────────────────────────────────────────────────────
+             1. TOP NAVIGATION BAR (OSLabX, OS Selector Pill, Theme)
+             ─────────────────────────────────────────────────────────── -->
+        <HBox alignment="CENTER_LEFT" styleClass="top-nav, linux-top-nav" spacing="0"
+              minHeight="58" prefHeight="58" prefWidth="1200">
+            <padding><Insets top="0" right="24" bottom="0" left="24"/></padding>
+
+            <!-- Official OSLabX Branding Area (Clickable to return Home) -->
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="logo-area" onMouseClicked="#returnToHome">
+                <ImageView fx:id="imgLogoEmblem" fitHeight="34" fitWidth="34"
+                           preserveRatio="true" smooth="true" styleClass="logo-emblem-view"/>
+                <VBox alignment="CENTER_LEFT" spacing="1">
+                    <HBox alignment="CENTER_LEFT" spacing="0">
+                        <Label text="OSLab" styleClass="logo-title-plain"/>
+                        <Label text="X" styleClass="logo-title-accent"/>
+                    </HBox>
+                    <Label text="Cross-Platform OS Learning Laboratory" styleClass="logo-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <!-- Dedicated Back-to-Home Button -->
+            <Region prefWidth="14"/>
+            <Button fx:id="btnBackHome" text="← Home" styleClass="linux-back-home-btn" onAction="#returnToHome">
+                <tooltip><Tooltip text="Return to OS Selection"/></tooltip>
+            </Button>
+
+            <!-- Flexible Spacer -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Center OS Environment Selector Pill -->
+            <HBox styleClass="os-selector-pill" alignment="CENTER" spacing="4">
+                <!-- Windows Tab -->
+                <Button fx:id="tabWindows" text="Windows" styleClass="os-tab-btn" onAction="#switchToWindows">
+                    <graphic>
+                        <ImageView fx:id="iconNavWin" fitWidth="16" fitHeight="16" preserveRatio="true"/>
+                    </graphic>
+                </Button>
+                <!-- Linux Tab (Active with red glow) -->
+                <Button fx:id="tabLinux" text="Linux" styleClass="os-tab-btn, os-tab-active-linux">
+                    <graphic>
+                        <ImageView fx:id="iconNavLinux" fitWidth="16" fitHeight="16" preserveRatio="true"/>
+                    </graphic>
+                </Button>
+                <!-- macOS Tab -->
+                <Button fx:id="tabMacOS" text="macOS" styleClass="os-tab-btn" onAction="#switchToMacOS">
+                    <graphic>
+                        <ImageView fx:id="iconNavMac" fitWidth="16" fitHeight="16" preserveRatio="true"/>
+                    </graphic>
+                </Button>
+            </HBox>
+
+            <!-- Flexible Spacer -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Theme Selector Pill (Light / System / Dark) -->
+            <HBox styleClass="theme-pill" alignment="CENTER" spacing="3">
+                <Button fx:id="btnLight" styleClass="theme-btn" text="Light">
+                    <graphic>
+                        <SVGPath content="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a1 1 0 0 0-1.41 0 1 1 0 0 0 0 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 0 0-1.41 0 1 1 0 0 0 0 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 0 0 0-1.41 1 1 0 0 0-1.41 0l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 0 0 0-1.41 1 1 0 0 0-1.41 0l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06z"
+                                 scaleX="0.65" scaleY="0.65" styleClass="theme-btn-svg"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnSystem" styleClass="theme-btn, theme-btn-active-linux" text="System">
+                    <graphic>
+                        <SVGPath content="M20 3H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h6l-2 2v1h8v-1l-2-2h6c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 11H4V5h16v9z"
+                                 scaleX="0.65" scaleY="0.65" styleClass="theme-btn-svg"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="btnDark" styleClass="theme-btn" text="Dark">
+                    <graphic>
+                        <SVGPath content="M12.3 2a10 10 0 0 0-.19 2 10 10 0 0 0 10 10c.7 0 1.37-.07 2-.19A10 10 0 1 1 12.3 2z"
+                                 scaleX="0.65" scaleY="0.65" styleClass="theme-btn-svg"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             2. MAIN WORKSPACE (SIDEBAR + CONTENT COLUMN)
+             ─────────────────────────────────────────────────────────── -->
+        <HBox VBox.vgrow="ALWAYS" spacing="16" alignment="CENTER_LEFT">
+            <padding><Insets top="6" right="18" bottom="12" left="18"/></padding>
+
+            <!-- ═══════════════════════════════════════════════════════
+                 A. LEFT NAVIGATION SIDEBAR
+                 ═══════════════════════════════════════════════════════ -->
+            <VBox styleClass="linux-sidebar" prefWidth="180" minWidth="180" maxWidth="180" spacing="5">
+                <padding><Insets top="12" right="8" bottom="12" left="8"/></padding>
+
+                <!-- Sidebar Header -->
+                <VBox alignment="CENTER" spacing="3">
+                    <padding><Insets top="2" right="4" bottom="10" left="4"/></padding>
+                    <ImageView fx:id="imgSidebarTuxLogo" fitWidth="36" fitHeight="40" preserveRatio="true" smooth="true"/>
+                    <Label text="Linux Environment" styleClass="linux-sidebar-title"/>
+                    <Label text="Explore and learn Linux commands in a safe, interactive environment."
+                           styleClass="linux-sidebar-desc" wrapText="true" textAlignment="CENTER"/>
+                </VBox>
+
+                <!-- Navigation List -->
+                <Button fx:id="navHome" text="Home" styleClass="linux-nav-item, linux-nav-item-active" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#navToHome">
+                    <graphic>
+                        <SVGPath content="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" scaleX="0.68" scaleY="0.68" styleClass="linux-nav-svg"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="navTerminal" text="Terminal" styleClass="linux-nav-item, linux-nav-item-active" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#toggleTerminal">
+                    <graphic>
+                        <StackPane styleClass="linux-nav-badge">
+                            <Label text="&gt;_" styleClass="linux-nav-icon-badge"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="navExplorer" text="File Explorer" styleClass="linux-nav-item, linux-nav-item-active" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#toggleExplorer">
+                    <graphic>
+                        <SVGPath content="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                                 scaleX="0.68" scaleY="0.68" styleClass="linux-nav-svg"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="navGuide" text="Command Guide" styleClass="linux-nav-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#showCommandGuide">
+                    <graphic>
+                        <SVGPath content="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"
+                                 scaleX="0.68" scaleY="0.68" styleClass="linux-nav-svg"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="navPractice" text="Practice" styleClass="linux-nav-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#showPracticeModal">
+                    <graphic>
+                        <SVGPath content="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"
+                                 scaleX="0.68" scaleY="0.68" styleClass="linux-nav-svg"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="navMonitor" text="System Monitor" styleClass="linux-nav-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#showSystemMonitor">
+                    <graphic>
+                        <SVGPath content="M4 9h4v11H4zm12 4h4v7h-4zm-6-9h4v16h-4z"
+                                 scaleX="0.68" scaleY="0.68" styleClass="linux-nav-svg"/>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="navSettings" text="Settings" styleClass="linux-nav-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#showSettings">
+                    <graphic>
+                        <SVGPath content="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"
+                                 scaleX="0.68" scaleY="0.68" styleClass="linux-nav-svg"/>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <!-- ═══════════════════════════════════════════════════════
+                 B. CENTER WORKSPACE (HEADING + TOOLS + CARDS)
+                 ═══════════════════════════════════════════════════════ -->
+            <VBox HBox.hgrow="ALWAYS" spacing="10" alignment="TOP_CENTER">
+
+                <!-- Heading Row -->
+                <HBox alignment="CENTER_LEFT" spacing="14" minHeight="46" prefHeight="46">
+                    <VBox alignment="CENTER_LEFT" spacing="1">
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Linux" styleClass="linux-heading-plain"/>
+                            <Label text="Learning Environment" styleClass="linux-heading-accent"/>
+                        </HBox>
+                        <Label text="Practice Linux commands, manage files, and explore system concepts."
+                               styleClass="linux-heading-sub"/>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <!-- Change OS Capsule -->
+                    <HBox alignment="CENTER" spacing="10" styleClass="linux-change-os-capsule">
+                        <ImageView fitWidth="24" fitHeight="26" preserveRatio="true">
+                            <image><Image url="@../images/icon_tux.png"/></image>
+                        </ImageView>
+                        <VBox alignment="CENTER_LEFT" spacing="0">
+                            <Label text="Linux" styleClass="linux-capsule-title"/>
+                            <Label text="Bash Shell" styleClass="linux-capsule-sub"/>
+                        </VBox>
+                        <Button text="↻ Change OS" styleClass="linux-change-os-btn" onAction="#returnToHome"/>
+                    </HBox>
+                </HBox>
+
+                <!-- Main Interactive Tools (Terminal + Explorer) -->
+                <HBox VBox.vgrow="ALWAYS" spacing="14" alignment="CENTER_LEFT">
+
+                    <!-- ── TERMINAL (BASH) ── -->
+                    <VBox fx:id="terminalWindowFrame" HBox.hgrow="ALWAYS" styleClass="linux-window-frame" minWidth="380" prefWidth="485" spacing="0">
+                        <!-- Titlebar -->
+                        <HBox alignment="CENTER_LEFT" styleClass="linux-window-titlebar" minHeight="34" prefHeight="34">
+                            <padding><Insets top="0" right="12" bottom="0" left="12"/></padding>
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <StackPane styleClass="linux-term-title-badge">
+                                    <Label text="&gt;_" styleClass="linux-term-badge-text"/>
+                                </StackPane>
+                                <Label text="Terminal (Bash)" styleClass="linux-window-title-text"/>
+                            </HBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <HBox alignment="CENTER_RIGHT" spacing="10">
+                                <Label text="—" styleClass="linux-control-btn" onMouseClicked="#closeTerminal"/>
+                                <Label text="🗖" styleClass="linux-control-btn" onMouseClicked="#maximizeTerminal"/>
+                                <Label text="✕" styleClass="linux-control-btn, linux-control-close" onMouseClicked="#closeTerminal"/>
+                            </HBox>
+                        </HBox>
+
+                        <!-- Terminal Body -->
+                        <ScrollPane fx:id="termScrollPane" VBox.vgrow="ALWAYS" fitToWidth="true" styleClass="linux-term-scrollpane">
+                            <VBox fx:id="termLinesContainer" styleClass="linux-term-body" spacing="2">
+                                <padding><Insets top="10" right="12" bottom="10" left="12"/></padding>
+
+                                <Label text="Welcome to OSLabX Linux Environment" styleClass="linux-term-welcome"/>
+                                <Label text="Type 'help' to see available commands." styleClass="linux-term-text"/>
+                                <Region prefHeight="8"/>
+
+                                <HBox fx:id="activePromptBox" alignment="CENTER_LEFT" spacing="4">
+                                    <Label fx:id="lblPrompt" text="student@oslabx:~$ " styleClass="linux-term-prompt-label"/>
+                                    <TextField fx:id="termInput" styleClass="linux-term-input" HBox.hgrow="ALWAYS"/>
+                                </HBox>
+                            </VBox>
+                        </ScrollPane>
+
+                        <!-- Terminal Footer -->
+                        <HBox alignment="CENTER_LEFT" styleClass="linux-term-footer" minHeight="42" prefHeight="42" spacing="8">
+                            <padding><Insets top="0" right="12" bottom="0" left="12"/></padding>
+                            <Button text="🗑 Clear" styleClass="linux-tool-btn" onAction="#clearTerminal"/>
+                            <Button text="📋 Copy" styleClass="linux-tool-btn" onAction="#copyTerminal"/>
+                            <Button text="📌 Paste" styleClass="linux-tool-btn" onAction="#pasteTerminal"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <!-- Red Run Example Split Button -->
+                            <HBox alignment="CENTER" styleClass="linux-run-example-box">
+                                <Button fx:id="btnRunExample" text="▶  Run Example" styleClass="linux-run-example-btn" onAction="#runExampleCommand"/>
+                                <MenuButton fx:id="btnExampleMenu" text="" styleClass="linux-example-dropdown-btn">
+                                    <items>
+                                        <MenuItem text="ls -l (List Files with Permissions)" onAction="#runCommandFromMenu"/>
+                                        <MenuItem text="cat notes.txt (View Notes Content)" onAction="#runCommandFromMenu"/>
+                                        <MenuItem text="mkdir demo_lab (Create Directory)" onAction="#runCommandFromMenu"/>
+                                        <MenuItem text="uname -a (Kernel Information)" onAction="#runCommandFromMenu"/>
+                                        <MenuItem text="pwd (Print Working Directory)" onAction="#runCommandFromMenu"/>
+                                        <MenuItem text="tree (View Directory Tree)" onAction="#runCommandFromMenu"/>
+                                        <MenuItem text="help (Show Available Commands)" onAction="#runCommandFromMenu"/>
+                                    </items>
+                                </MenuButton>
+                            </HBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- ── SIMULATED LINUX FILE EXPLORER ── -->
+                    <VBox fx:id="explorerWindowFrame" HBox.hgrow="ALWAYS" styleClass="linux-window-frame" minWidth="380" prefWidth="500" spacing="0">
+                        <!-- Titlebar -->
+                        <HBox alignment="CENTER_LEFT" styleClass="linux-window-titlebar" minHeight="34" prefHeight="34">
+                            <padding><Insets top="0" right="12" bottom="0" left="12"/></padding>
+                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                <SVGPath content="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                                         scaleX="0.75" scaleY="0.75" fill="#f43f5e"/>
+                                <Label text="File Explorer (Simulated)" styleClass="linux-window-title-text"/>
+                            </HBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <HBox alignment="CENTER_RIGHT" spacing="10">
+                                <Label text="—" styleClass="linux-control-btn" onMouseClicked="#closeExplorer"/>
+                                <Label text="🗖" styleClass="linux-control-btn" onMouseClicked="#maximizeExplorer"/>
+                                <Label text="✕" styleClass="linux-control-btn, linux-control-close" onMouseClicked="#closeExplorer"/>
+                            </HBox>
+                        </HBox>
+
+                        <!-- Explorer Navbar & Breadcrumb -->
+                        <HBox alignment="CENTER_LEFT" styleClass="linux-explorer-toolbar" minHeight="42" prefHeight="42" spacing="8">
+                            <padding><Insets top="0" right="12" bottom="0" left="12"/></padding>
+
+                            <HBox alignment="CENTER_LEFT" spacing="4">
+                                <Button fx:id="btnNavBack" text="←" styleClass="linux-nav-arrow-btn" onAction="#explorerBack"/>
+                                <Button fx:id="btnNavForward" text="→" styleClass="linux-nav-arrow-btn" onAction="#explorerForward"/>
+                                <Button fx:id="btnNavUp" text="↑" styleClass="linux-nav-arrow-btn" onAction="#explorerUp"/>
+                            </HBox>
+
+                            <HBox fx:id="breadcrumbBox" alignment="CENTER_LEFT" spacing="4" styleClass="linux-breadcrumb-bar" HBox.hgrow="ALWAYS">
+                                <padding><Insets top="2" right="8" bottom="2" left="8"/></padding>
+                                <Label text="/" styleClass="linux-breadcrumb-item"/>
+                                <Label text="&gt;" styleClass="linux-breadcrumb-sep"/>
+                                <Label text="home" styleClass="linux-breadcrumb-item"/>
+                                <Label text="&gt;" styleClass="linux-breadcrumb-sep"/>
+                                <Label text="student" styleClass="linux-breadcrumb-item"/>
+                                <Label text="&gt;" styleClass="linux-breadcrumb-sep"/>
+                                <Label text="oslabx" styleClass="linux-breadcrumb-item, linux-breadcrumb-active"/>
+                            </HBox>
+
+                            <Button fx:id="btnNewItem" text="+ New" styleClass="linux-new-btn" onAction="#createNewItem"/>
+                            <Button text="☰" styleClass="linux-view-mode-btn"/>
+                        </HBox>
+
+                        <!-- Explorer Content -->
+                        <HBox VBox.vgrow="ALWAYS" spacing="0" styleClass="linux-explorer-body">
+                            <!-- Left Sidebar -->
+                            <VBox styleClass="linux-quick-access-pane" prefWidth="125" minWidth="125" maxWidth="125" spacing="2">
+                                <padding><Insets top="8" right="6" bottom="8" left="6"/></padding>
+
+                                <Button text="Home" styleClass="linux-quick-item, linux-quick-item-active" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavHome">
+                                    <graphic>
+                                        <SVGPath content="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" scaleX="0.65" scaleY="0.65" fill="#f43f5e"/>
+                                    </graphic>
+                                </Button>
+                                <Button text="Desktop" styleClass="linux-quick-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavDesktop">
+                                    <graphic>
+                                        <SVGPath content="M20 3H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h6l-2 2v1h8v-1l-2-2h6c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 11H4V5h16v9z" scaleX="0.65" scaleY="0.65" fill="#e2e8f0"/>
+                                    </graphic>
+                                </Button>
+                                <Button text="Documents" styleClass="linux-quick-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavDocs">
+                                    <graphic>
+                                        <SVGPath content="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" scaleX="0.65" scaleY="0.65" fill="#e2e8f0"/>
+                                    </graphic>
+                                </Button>
+                                <Button text="Downloads" styleClass="linux-quick-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavDownloads">
+                                    <graphic>
+                                        <SVGPath content="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" scaleX="0.65" scaleY="0.65" fill="#e2e8f0"/>
+                                    </graphic>
+                                </Button>
+                                <Button text="Pictures" styleClass="linux-quick-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavPictures">
+                                    <graphic>
+                                        <SVGPath content="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" scaleX="0.65" scaleY="0.65" fill="#e2e8f0"/>
+                                    </graphic>
+                                </Button>
+                                <Button text="Videos" styleClass="linux-quick-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavVideos">
+                                    <graphic>
+                                        <SVGPath content="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" scaleX="0.65" scaleY="0.65" fill="#e2e8f0"/>
+                                    </graphic>
+                                </Button>
+                                <Button text="oslabx" styleClass="linux-quick-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavOSLabX">
+                                    <graphic>
+                                        <SVGPath content="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" scaleX="0.65" scaleY="0.65" fill="#f43f5e"/>
+                                    </graphic>
+                                </Button>
+                                <Separator styleClass="linux-quick-sep"/>
+                                <Button text="File System" styleClass="linux-quick-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavRoot">
+                                    <graphic>
+                                        <SVGPath content="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z" scaleX="0.65" scaleY="0.65" fill="#94a3b8"/>
+                                    </graphic>
+                                </Button>
+                                <Button text="Trash" styleClass="linux-quick-item" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#quickNavTrash">
+                                    <graphic>
+                                        <SVGPath content="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" scaleX="0.65" scaleY="0.65" fill="#94a3b8"/>
+                                    </graphic>
+                                </Button>
+                            </VBox>
+
+                            <!-- Divider -->
+                            <Pane prefWidth="1" minWidth="1" maxWidth="1" styleClass="linux-pane-divider" VBox.vgrow="ALWAYS"/>
+
+                            <!-- File Table -->
+                            <VBox HBox.hgrow="ALWAYS" styleClass="linux-file-list-pane" spacing="0">
+                                <HBox alignment="CENTER_LEFT" styleClass="linux-file-table-header" minHeight="28" prefHeight="28">
+                                    <padding><Insets top="0" right="10" bottom="0" left="10"/></padding>
+                                    <Label text="Name" styleClass="linux-th-text" prefWidth="95" HBox.hgrow="ALWAYS"/>
+                                    <Label text="Type" styleClass="linux-th-text" prefWidth="85" minWidth="85"/>
+                                    <Label text="Size" styleClass="linux-th-text" prefWidth="45" minWidth="45"/>
+                                    <Label text="Modified" styleClass="linux-th-text" prefWidth="125" minWidth="125"/>
+                                </HBox>
+
+                                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="linux-files-scrollpane">
+                                    <VBox fx:id="fileRowsContainer" spacing="1" styleClass="linux-files-container">
+                                        <padding><Insets top="4" right="6" bottom="6" left="6"/></padding>
+                                    </VBox>
+                                </ScrollPane>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- ── EMPTY WORKSPACE ── -->
+                    <VBox fx:id="emptyWorkspacePane" HBox.hgrow="ALWAYS" alignment="CENTER"
+                          spacing="18" styleClass="linux-empty-workspace-pane" visible="false" managed="false">
+                        <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+
+                        <StackPane styleClass="linux-empty-ws-icon-box">
+                            <SVGPath content="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"
+                                     scaleX="1.6" scaleY="1.6" fill="#f43f5e"/>
+                        </StackPane>
+
+                        <VBox alignment="CENTER" spacing="5">
+                            <Label text="Workspace is Empty" styleClass="linux-empty-ws-title"/>
+                            <Label text="Both the Terminal and File Explorer are currently closed."
+                                   styleClass="linux-empty-ws-sub"/>
+                            <Label text="Click below or use the sidebar shortcuts to reopen a tool."
+                                   styleClass="linux-empty-ws-hint"/>
+                        </VBox>
+
+                        <HBox alignment="CENTER" spacing="14">
+                            <Button text="▶  Open Terminal" styleClass="linux-empty-ws-btn, linux-empty-ws-btn-primary" onAction="#openTerminal"/>
+                            <Button text="📁  Open File Explorer" styleClass="linux-empty-ws-btn" onAction="#openExplorer"/>
+                        </HBox>
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LAYER 4: Floating Ask AI Panel & Mascot (Bottom Right Corner Only)
+         ═══════════════════════════════════════════════════════════════ -->
+    <VBox alignment="BOTTOM_RIGHT" spacing="6" StackPane.alignment="BOTTOM_RIGHT"
+          maxWidth="294" maxHeight="80" mouseTransparent="false">
+        <padding><Insets top="0" right="24" bottom="18" left="0"/></padding>
+
+        <!-- Chat Drawer -->
+        <VBox fx:id="aiChatDrawer" styleClass="ai-chat-drawer, linux-ai-drawer" spacing="10"
+              visible="false" managed="false" prefWidth="290">
+            <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+            <Label text="✦ Ask AI Assistant" styleClass="ai-drawer-title, linux-ai-drawer-title"/>
+            <TextField fx:id="chatInput"
+                       promptText="Ask about Linux commands, bash, OS..."
+                       styleClass="ai-chat-input"
+                       onAction="#sendChatMessage"/>
+            <Button text="Send →" onAction="#sendChatMessage" styleClass="ai-send-btn, linux-ai-send-btn"/>
+        </VBox>
+
+        <!-- Ask AI Capsule -->
+        <HBox fx:id="askAiPanel" styleClass="ask-ai-panel, linux-ask-ai-panel" alignment="CENTER_LEFT"
+              spacing="10" prefWidth="284" maxWidth="284"
+              onMouseClicked="#toggleAiPanel">
+            <padding><Insets top="6" right="10" bottom="6" left="10"/></padding>
+
+            <ImageView fx:id="imgAiRobot" fitWidth="44" fitHeight="44"
+                       preserveRatio="true" smooth="true" styleClass="ai-robot-img"/>
+
+            <VBox alignment="CENTER_LEFT" spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Ask AI" styleClass="ai-panel-title"/>
+                <Label text="Get instant help with Linux commands, errors and OS concepts."
+                       styleClass="ai-panel-sub" wrapText="true" prefWidth="162"/>
+            </VBox>
+
+            <!-- Red Circular Chat Button -->
+            <Button fx:id="btnAiChat" styleClass="ai-chat-icon-btn, linux-ai-chat-icon-btn" onAction="#toggleAiPanel">
+                <graphic>
+                    <SVGPath content="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"
+                             scaleX="0.68" scaleY="0.68" fill="#ffffff"/>
+                </graphic>
+            </Button>
+        </HBox>
+    </VBox>
+
+</StackPane>

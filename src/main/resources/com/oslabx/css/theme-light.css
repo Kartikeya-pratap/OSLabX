@@ -1,0 +1,506 @@
+/* ══════════════════════════════════════════════════════════════════════
+   OSLabX — Polished Light Theme Override
+   ══════════════════════════════════════════════════════════════════════ */
+
+.root {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #0f172a;
+}
+
+.root-pane {
+    -fx-background-color: #f1f5f9;
+}
+
+.bg-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(241, 245, 249, 0.75) 0%,
+        rgba(241, 245, 249, 0.88) 60%,
+        rgba(241, 245, 249, 0.96) 100%);
+}
+
+.top-nav {
+    -fx-background-color: rgba(255, 255, 255, 0.88);
+    -fx-border-color: rgba(0, 0, 0, 0.07);
+}
+
+.logo-title-plain {
+    -fx-text-fill: #0f172a;
+}
+
+.logo-title-accent {
+    -fx-text-fill: #0284c7;
+}
+
+.logo-subtitle {
+    -fx-text-fill: #64748b;
+}
+
+.theme-pill {
+    -fx-background-color: rgba(0, 0, 0, 0.04);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+}
+
+.theme-btn {
+    -fx-text-fill: #475569;
+}
+
+.theme-btn:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.06);
+    -fx-text-fill: #0f172a;
+}
+
+.theme-btn-svg {
+    -fx-fill: #475569;
+}
+
+.theme-btn:hover .theme-btn-svg {
+    -fx-fill: #0f172a;
+}
+
+.theme-btn-active {
+    -fx-background-color: rgba(2, 132, 199, 0.14);
+    -fx-border-color: rgba(2, 132, 199, 0.65);
+    -fx-text-fill: #0284c7;
+}
+
+.theme-btn-active .theme-btn-svg {
+    -fx-fill: #0284c7;
+}
+
+.heading-main-text {
+    -fx-fill: #0f172a;
+}
+
+.heading-sub {
+    -fx-text-fill: #475569;
+}
+
+/* ─── Cards in Light Mode ─────────────────────────────────────────────── */
+.os-card-windows {
+    -fx-background-color: rgba(255, 255, 255, 0.85);
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(14, 165, 233, 0.3) 0%,
+        rgba(14, 165, 233, 0.6) 65%,
+        #0ea5e9 100%);
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.35), 24, 0.12, 0, 8);
+}
+
+.os-card-linux {
+    -fx-background-color: rgba(255, 255, 255, 0.85);
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(245, 158, 11, 0.3) 0%,
+        rgba(245, 158, 11, 0.6) 65%,
+        #f59e0b 100%);
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.35), 24, 0.12, 0, 8);
+}
+
+.os-card-macos {
+    -fx-background-color: rgba(255, 255, 255, 0.85);
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(147, 51, 234, 0.3) 0%,
+        rgba(147, 51, 234, 0.6) 65%,
+        #9333ea 100%);
+    -fx-effect: dropshadow(gaussian, rgba(147, 51, 234, 0.35), 24, 0.12, 0, 8);
+}
+
+.card-os-name {
+    -fx-text-fill: #0f172a;
+}
+
+.card-os-shell {
+    -fx-text-fill: #475569;
+}
+
+.card-apple-img {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0.1, 0, 0);
+}
+
+.card-overlay-windows {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(224, 242, 254, 0.35) 0%,
+        rgba(224, 242, 254, 0.70) 50%,
+        rgba(255, 255, 255, 0.94) 100%);
+}
+
+.card-overlay-linux {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(254, 243, 199, 0.35) 0%,
+        rgba(254, 243, 199, 0.70) 50%,
+        rgba(255, 255, 255, 0.94) 100%);
+}
+
+.card-overlay-macos {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(243, 232, 255, 0.35) 0%,
+        rgba(243, 232, 255, 0.70) 50%,
+        rgba(255, 255, 255, 0.94) 100%);
+}
+
+/* ─── Info Bar & Ask AI in Light Mode ─────────────────────────────────── */
+.info-bar {
+    -fx-background-color: rgba(255, 255, 255, 0.88);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+}
+
+.info-bar-text {
+    -fx-text-fill: #475569;
+}
+
+.ask-ai-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-border-color: rgba(2, 132, 199, 0.22);
+}
+
+.ai-panel-title {
+    -fx-text-fill: #0f172a;
+}
+
+.ai-panel-sub {
+    -fx-text-fill: #64748b;
+}
+
+.ai-chat-drawer {
+    -fx-background-color: rgba(255, 255, 255, 0.96);
+    -fx-border-color: rgba(2, 132, 199, 0.20);
+}
+
+.ai-drawer-title {
+    -fx-text-fill: #0284c7;
+}
+
+.ai-chat-input {
+    -fx-background-color: rgba(0, 0, 0, 0.035);
+    -fx-border-color: rgba(0, 0, 0, 0.10);
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.ai-chat-icon-btn {
+    -fx-background-color: #ede9fe;
+    -fx-border-color: #8b5cf6;
+}
+
+.ai-chat-bubble-svg {
+    -fx-fill: #0284c7;
+}
+
+/* ─── Windows Learning Environment in Light Mode ─────────────────────── */
+.win-env-root {
+    -fx-background-color: #e2e8f0;
+}
+
+.win-bg-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(241, 245, 249, 0.65) 0%,
+        rgba(241, 245, 249, 0.85) 60%,
+        rgba(241, 245, 249, 0.95) 100%);
+}
+
+.win-sidebar {
+    -fx-background-color: rgba(255, 255, 255, 0.90);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+}
+
+.win-sidebar-title {
+    -fx-text-fill: #0f172a;
+}
+
+.win-sidebar-sub {
+    -fx-text-fill: #64748b;
+}
+
+.win-nav-item {
+    -fx-text-fill: #475569;
+}
+
+.win-nav-item:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.05);
+    -fx-text-fill: #0f172a;
+}
+
+.win-nav-item-active {
+    -fx-background-color: rgba(2, 132, 199, 0.12);
+    -fx-border-color: rgba(2, 132, 199, 0.50);
+    -fx-text-fill: #0284c7;
+}
+
+.win-window-frame {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-border-color: rgba(0, 0, 0, 0.10);
+}
+
+.win-window-titlebar {
+    -fx-background-color: rgba(248, 250, 252, 0.95);
+    -fx-border-color: rgba(0, 0, 0, 0.06);
+}
+
+.win-window-title-text {
+    -fx-text-fill: #0f172a;
+}
+
+.win-control-btn {
+    -fx-text-fill: #64748b;
+}
+
+.win-control-btn:hover {
+    -fx-text-fill: #0f172a;
+}
+
+.win-term-footer {
+    -fx-background-color: rgba(241, 245, 249, 0.95);
+    -fx-border-color: rgba(0, 0, 0, 0.06);
+}
+
+.win-term-hint-text {
+    -fx-text-fill: #64748b;
+}
+
+.win-explorer-toolbar {
+    -fx-background-color: rgba(248, 250, 252, 0.90);
+    -fx-border-color: rgba(0, 0, 0, 0.06);
+}
+
+.win-breadcrumb-bar {
+    -fx-background-color: rgba(0, 0, 0, 0.04);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+}
+
+.win-breadcrumb-item {
+    -fx-text-fill: #475569;
+}
+
+.win-breadcrumb-item:hover {
+    -fx-text-fill: #0f172a;
+}
+
+.win-breadcrumb-active {
+    -fx-text-fill: #0f172a;
+}
+
+.win-explorer-body {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+}
+
+.win-quick-access-pane {
+    -fx-background-color: rgba(248, 250, 252, 0.85);
+}
+
+.win-quick-item {
+    -fx-text-fill: #475569;
+}
+
+.win-quick-item:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.04);
+    -fx-text-fill: #0f172a;
+}
+
+.win-quick-item-active {
+    -fx-background-color: rgba(2, 132, 199, 0.12);
+    -fx-text-fill: #0284c7;
+}
+
+.win-file-table-header {
+    -fx-background-color: rgba(241, 245, 249, 0.90);
+    -fx-border-color: rgba(0, 0, 0, 0.05);
+}
+
+.win-th-text {
+    -fx-text-fill: #64748b;
+}
+
+.win-file-row:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.035);
+}
+
+.win-file-row-selected {
+    -fx-background-color: rgba(2, 132, 199, 0.15);
+    -fx-border-color: rgba(2, 132, 199, 0.40);
+}
+
+.win-file-name {
+    -fx-text-fill: #0f172a;
+}
+
+.win-file-type {
+    -fx-text-fill: #64748b;
+}
+
+.win-file-date {
+    -fx-text-fill: #64748b;
+}
+
+
+/* ─── Linux Environment in Light Theme ────────────────────────────────── */
+.linux-env-root {
+    -fx-background-color: #f8fafc;
+}
+
+.linux-bg-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(248, 250, 252, 0.70) 0%,
+        rgba(241, 245, 249, 0.85) 60%,
+        rgba(226, 232, 240, 0.95) 100%);
+}
+
+.linux-top-nav {
+    -fx-background-color: rgba(255, 255, 255, 0.90);
+    -fx-border-color: rgba(225, 29, 72, 0.15);
+}
+
+.linux-sidebar {
+    -fx-background-color: rgba(255, 255, 255, 0.88);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+}
+
+.linux-sidebar-title {
+    -fx-text-fill: #0f172a;
+}
+
+.linux-sidebar-desc {
+    -fx-text-fill: #64748b;
+}
+
+.linux-nav-item {
+    -fx-text-fill: #334155;
+}
+
+.linux-nav-item:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.04);
+    -fx-text-fill: #0f172a;
+}
+
+.linux-heading-plain {
+    -fx-text-fill: #0f172a;
+}
+
+.linux-heading-sub {
+    -fx-text-fill: #64748b;
+}
+
+.linux-change-os-capsule {
+    -fx-background-color: rgba(255, 255, 255, 0.88);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+}
+
+.linux-capsule-title {
+    -fx-text-fill: #0f172a;
+}
+
+.linux-capsule-sub {
+    -fx-text-fill: #64748b;
+}
+
+.linux-window-frame {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-border-color: rgba(0, 0, 0, 0.10);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 16, 0.1, 0, 4);
+}
+
+.linux-window-titlebar {
+    -fx-background-color: rgba(248, 250, 252, 0.95);
+    -fx-border-color: rgba(0, 0, 0, 0.06);
+}
+
+.linux-window-title-text {
+    -fx-text-fill: #0f172a;
+}
+
+.linux-term-footer {
+    -fx-background-color: rgba(248, 250, 252, 0.95);
+    -fx-border-color: rgba(0, 0, 0, 0.06);
+}
+
+.linux-tool-btn {
+    -fx-background-color: rgba(0, 0, 0, 0.04);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+    -fx-text-fill: #334155;
+}
+
+.linux-tool-btn:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.08);
+    -fx-text-fill: #0f172a;
+}
+
+.linux-explorer-toolbar {
+    -fx-background-color: rgba(248, 250, 252, 0.92);
+    -fx-border-color: rgba(0, 0, 0, 0.06);
+}
+
+.linux-breadcrumb-bar {
+    -fx-background-color: rgba(0, 0, 0, 0.04);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+}
+
+.linux-breadcrumb-item {
+    -fx-text-fill: #475569;
+}
+
+.linux-breadcrumb-item:hover {
+    -fx-text-fill: #0f172a;
+}
+
+.linux-quick-access-pane {
+    -fx-background-color: rgba(248, 250, 252, 0.85);
+}
+
+.linux-quick-item {
+    -fx-text-fill: #475569;
+}
+
+.linux-quick-item:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.04);
+    -fx-text-fill: #0f172a;
+}
+
+.linux-file-list-pane {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+}
+
+.linux-file-table-header {
+    -fx-background-color: rgba(241, 245, 249, 0.90);
+    -fx-border-color: rgba(0, 0, 0, 0.05);
+}
+
+.linux-th-text {
+    -fx-text-fill: #64748b;
+}
+
+.linux-file-name {
+    -fx-text-fill: #0f172a;
+}
+
+.linux-file-type {
+    -fx-text-fill: #64748b;
+}
+
+.linux-file-size {
+    -fx-text-fill: #64748b;
+}
+
+.linux-file-date {
+    -fx-text-fill: #64748b;
+}
+
+.linux-empty-workspace-pane {
+    -fx-background-color: rgba(255, 255, 255, 0.92);
+    -fx-border-color: rgba(225, 29, 72, 0.20);
+}
+
+.linux-empty-ws-title {
+    -fx-text-fill: #0f172a;
+}
+
+.linux-empty-ws-sub {
+    -fx-text-fill: #475569;
+}
+
+.linux-empty-ws-btn {
+    -fx-background-color: rgba(0, 0, 0, 0.04);
+    -fx-border-color: rgba(0, 0, 0, 0.08);
+    -fx-text-fill: #334155;
+}
+
+.linux-empty-ws-btn:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.08);
+    -fx-text-fill: #0f172a;
+}

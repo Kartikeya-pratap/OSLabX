@@ -1,0 +1,2382 @@
+/* ══════════════════════════════════════════════════════════════════════
+   OSLabX — Polished Stylesheet (Dark Theme Default)
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ─── Base / Root ─────────────────────────────────────────────────────── */
+.root {
+    -fx-font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", "Arial", sans-serif;
+    -fx-background-color: #070a14;
+    -fx-text-fill: white;
+}
+
+.root-pane {
+    -fx-background-color: #070a14;
+}
+
+/* ─── Background Cinematic Overlay ────────────────────────────────────── */
+.bg-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(5, 8, 20, 0.40) 0%,
+        rgba(5, 8, 20, 0.60) 60%,
+        rgba(4, 7, 18, 0.88) 100%);
+    -fx-min-width: 1200px;
+    -fx-min-height: 700px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   1. TOP NAVIGATION & BRANDING BAR
+   ══════════════════════════════════════════════════════════════════════ */
+
+.top-nav {
+    -fx-background-color: rgba(7, 11, 24, 0.88);
+    -fx-border-color: rgba(255, 255, 255, 0.05);
+    -fx-border-width: 0 0 1 0;
+}
+
+.logo-area {
+    -fx-cursor: hand;
+}
+
+.logo-emblem-view {
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.45), 12, 0.15, 0, 0);
+}
+
+.logo-title-plain {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-letter-spacing: 0.3px;
+}
+
+.logo-title-accent {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-letter-spacing: 0.3px;
+}
+
+.logo-subtitle {
+    -fx-text-fill: rgba(165, 185, 215, 0.70);
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 400;
+}
+
+/* ─── Theme Selector Pill ─────────────────────────────────────────────── */
+.theme-pill {
+    -fx-background-color: rgba(255, 255, 255, 0.045);
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-width: 1px;
+    -fx-border-radius: 24px;
+    -fx-background-radius: 24px;
+    -fx-padding: 3px 4px;
+}
+
+.theme-btn {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: rgba(185, 205, 225, 0.72);
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 500;
+    -fx-padding: 5px 14px;
+    -fx-cursor: hand;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-border-width: 1px;
+    -fx-border-color: transparent;
+    -fx-graphic-text-gap: 7px;
+}
+
+.theme-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: #ffffff;
+}
+
+.theme-btn-svg {
+    -fx-fill: rgba(185, 205, 225, 0.72);
+}
+
+.theme-btn:hover .theme-btn-svg {
+    -fx-fill: #ffffff;
+}
+
+.theme-btn-active {
+    -fx-background-color: rgba(14, 165, 233, 0.18);
+    -fx-border-color: rgba(56, 189, 248, 0.85);
+    -fx-text-fill: #38bdf8;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.35), 8, 0.1, 0, 0);
+}
+
+.theme-btn-active .theme-btn-svg {
+    -fx-fill: #38bdf8;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   2. WELCOME / HEADING SECTION
+   ══════════════════════════════════════════════════════════════════════ */
+
+.welcome-section {
+    -fx-alignment: center;
+}
+
+.accent-line-node {
+    -fx-stroke: #38bdf8;
+    -fx-stroke-width: 2.5px;
+    -fx-stroke-line-cap: round;
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.6), 8, 0.2, 0, 0);
+}
+
+.heading-main-text {
+    -fx-fill: #ffffff;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", -apple-system, sans-serif;
+}
+
+.heading-accent-text {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", -apple-system, sans-serif;
+}
+
+.heading-sub {
+    -fx-text-fill: rgba(175, 195, 225, 0.72);
+    -fx-font-size: 14px;
+    -fx-font-weight: 400;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   3. THE THREE OPERATING SYSTEM CARDS
+   ══════════════════════════════════════════════════════════════════════ */
+
+.cards-container {
+    -fx-alignment: center;
+}
+
+/* Card Content Box */
+.card-content-box {
+    -fx-alignment: center;
+}
+
+.card-win-img {
+    -fx-smooth: true;
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.45), 14, 0.15, 0, 0);
+}
+
+.card-tux-img {
+    -fx-smooth: true;
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.35), 14, 0.10, 0, 0);
+}
+
+.card-apple-img {
+    -fx-smooth: true;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.55), 16, 0.15, 0, 0);
+}
+
+.card-os-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+    -fx-letter-spacing: 0.2px;
+}
+
+.card-os-shell {
+    -fx-text-fill: rgba(215, 230, 250, 0.72);
+    -fx-font-size: 13px;
+    -fx-font-weight: 400;
+}
+
+/* ─── Windows Card (Cyan Accent + Floor Reflection) ─────────────────── */
+.os-card-windows {
+    -fx-background-color: rgba(10, 15, 34, 0.75);
+    -fx-background-radius: 22px;
+    -fx-border-radius: 22px;
+    -fx-border-width: 1.5px;
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(56, 189, 248, 0.30) 0%,
+        rgba(56, 189, 248, 0.60) 65%,
+        #38bdf8 100%);
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.60), 34, 0.18, 0, 14);
+    -fx-cursor: hand;
+}
+
+.os-card-windows:hover {
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(56, 189, 248, 0.50) 0%,
+        rgba(56, 189, 248, 0.85) 65%,
+        #38bdf8 100%);
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.85), 42, 0.25, 0, 14);
+}
+
+.card-overlay-windows {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(5, 18, 45, 0.22) 0%,
+        rgba(5, 18, 45, 0.55) 45%,
+        rgba(4, 12, 30, 0.94) 100%);
+    -fx-background-radius: 22px;
+}
+
+.card-arrow-windows {
+    -fx-background-color: rgba(14, 165, 233, 0.28);
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 999px;
+    -fx-background-radius: 999px;
+    -fx-pref-width: 46px;
+    -fx-pref-height: 46px;
+    -fx-min-width: 46px;
+    -fx-min-height: 46px;
+    -fx-max-width: 46px;
+    -fx-max-height: 46px;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 21px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.65), 14, 0.18, 0, 0);
+}
+
+.card-arrow-windows:hover {
+    -fx-background-color: rgba(14, 165, 233, 0.52);
+    -fx-border-color: #38bdf8;
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.90), 18, 0.28, 0, 0);
+}
+
+/* ─── Linux Card (Amber Accent + Floor Reflection) ──────────────────── */
+.os-card-linux {
+    -fx-background-color: rgba(16, 12, 10, 0.75);
+    -fx-background-radius: 22px;
+    -fx-border-radius: 22px;
+    -fx-border-width: 1.5px;
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(245, 158, 11, 0.30) 0%,
+        rgba(251, 191, 36, 0.60) 65%,
+        #fbbf24 100%);
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.60), 34, 0.18, 0, 14);
+    -fx-cursor: hand;
+}
+
+.os-card-linux:hover {
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(245, 158, 11, 0.50) 0%,
+        rgba(251, 191, 36, 0.85) 65%,
+        #fbbf24 100%);
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.85), 42, 0.25, 0, 14);
+}
+
+.card-overlay-linux {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(30, 15, 0, 0.20) 0%,
+        rgba(30, 15, 0, 0.52) 45%,
+        rgba(18, 10, 2, 0.94) 100%);
+    -fx-background-radius: 22px;
+}
+
+.card-arrow-linux {
+    -fx-background-color: rgba(245, 158, 11, 0.28);
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: #fbbf24;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 999px;
+    -fx-background-radius: 999px;
+    -fx-pref-width: 46px;
+    -fx-pref-height: 46px;
+    -fx-min-width: 46px;
+    -fx-min-height: 46px;
+    -fx-max-width: 46px;
+    -fx-max-height: 46px;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 21px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.65), 14, 0.18, 0, 0);
+}
+
+.card-arrow-linux:hover {
+    -fx-background-color: rgba(245, 158, 11, 0.52);
+    -fx-border-color: #fbbf24;
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.90), 18, 0.28, 0, 0);
+}
+
+/* ─── macOS Card (Violet Accent + Floor Reflection) ─────────────────── */
+.os-card-macos {
+    -fx-background-color: rgba(14, 10, 32, 0.75);
+    -fx-background-radius: 22px;
+    -fx-border-radius: 22px;
+    -fx-border-width: 1.5px;
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(167, 139, 250, 0.30) 0%,
+        rgba(192, 132, 252, 0.60) 65%,
+        #c084fc 100%);
+    -fx-effect: dropshadow(gaussian, rgba(168, 85, 247, 0.60), 34, 0.18, 0, 14);
+    -fx-cursor: hand;
+}
+
+.os-card-macos:hover {
+    -fx-border-color: linear-gradient(to bottom,
+        rgba(167, 139, 250, 0.50) 0%,
+        rgba(192, 132, 252, 0.85) 65%,
+        #c084fc 100%);
+    -fx-effect: dropshadow(gaussian, rgba(168, 85, 247, 0.85), 42, 0.25, 0, 14);
+}
+
+.card-overlay-macos {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(25, 10, 45, 0.20) 0%,
+        rgba(25, 10, 45, 0.52) 45%,
+        rgba(14, 6, 26, 0.94) 100%);
+    -fx-background-radius: 22px;
+}
+
+.card-arrow-macos {
+    -fx-background-color: rgba(139, 92, 246, 0.28);
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: #c084fc;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 999px;
+    -fx-background-radius: 999px;
+    -fx-pref-width: 46px;
+    -fx-pref-height: 46px;
+    -fx-min-width: 46px;
+    -fx-min-height: 46px;
+    -fx-max-width: 46px;
+    -fx-max-height: 46px;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 21px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.65), 14, 0.18, 0, 0);
+}
+
+.card-arrow-macos:hover {
+    -fx-background-color: rgba(139, 92, 246, 0.52);
+    -fx-border-color: #c084fc;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.90), 18, 0.28, 0, 0);
+}
+
+/* ─── Selected State ──────────────────────────────────────────────────── */
+.card-selected.os-card-windows {
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.85), 38, 0.28, 0, 10);
+}
+
+.card-selected.os-card-linux {
+    -fx-border-color: #fbbf24;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.85), 38, 0.28, 0, 10);
+}
+
+.card-selected.os-card-macos {
+    -fx-border-color: #c084fc;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(192, 132, 252, 0.85), 38, 0.28, 0, 10);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   4. BOTTOM INFORMATION BAR
+   ══════════════════════════════════════════════════════════════════════ */
+
+.info-bar {
+    -fx-background-color: rgba(8, 13, 28, 0.85);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1px;
+    -fx-border-radius: 22px;
+    -fx-background-radius: 22px;
+    -fx-pref-width: 630px;
+    -fx-max-width: 680px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0, 0, 4);
+}
+
+.info-bar-badge {
+    -fx-background-color: rgba(14, 165, 233, 0.14);
+    -fx-border-color: rgba(56, 189, 248, 0.40);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-alignment: center;
+}
+
+.info-bar-icon {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 11.5px;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-weight: bold;
+}
+
+.info-bar-text {
+    -fx-text-fill: rgba(175, 195, 220, 0.68);
+    -fx-font-size: 11.5px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   5. ASK AI PANEL & MASCOT
+   ══════════════════════════════════════════════════════════════════════ */
+
+.ask-ai-panel {
+    -fx-background-color: #080c1d;
+    -fx-border-color: rgba(56, 189, 248, 0.22);
+    -fx-border-width: 1px;
+    -fx-border-radius: 24px;
+    -fx-background-radius: 24px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 18, 0, 0, 4);
+    -fx-cursor: hand;
+}
+
+.ask-ai-panel:hover {
+    -fx-border-color: rgba(56, 189, 248, 0.48);
+    -fx-background-color: #0b1126;
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.25), 20, 0.1, 0, 4);
+}
+
+.ai-robot-img {
+    -fx-smooth: true;
+}
+
+.ai-panel-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 700;
+}
+
+.ai-panel-sub {
+    -fx-text-fill: rgba(175, 195, 220, 0.68);
+    -fx-font-size: 10.5px;
+    -fx-wrap-text: true;
+}
+
+.ai-chat-icon-btn {
+    -fx-background-color: #0284c7;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+    -fx-border-radius: 999px;
+    -fx-background-radius: 999px;
+    -fx-pref-width: 38px;
+    -fx-pref-height: 38px;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-max-width: 38px;
+    -fx-max-height: 38px;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(2, 132, 199, 0.55), 12, 0.2, 0, 2);
+}
+
+.ai-chat-icon-btn:hover {
+    -fx-background-color: #0ea5e9;
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.75), 16, 0.3, 0, 2);
+}
+
+.ai-chat-bubble-svg {
+    -fx-fill: #ffffff;
+}
+
+/* ─── AI Chat Drawer ──────────────────────────────────────────────────── */
+.ai-chat-drawer {
+    -fx-background-color: rgba(8, 12, 28, 0.96);
+    -fx-border-color: rgba(56, 189, 248, 0.25);
+    -fx-border-width: 1px;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.60), 24, 0, 0, -4);
+}
+
+.ai-drawer-title {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+.ai-chat-input {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.10);
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(150, 170, 200, 0.50);
+    -fx-padding: 8px 10px;
+    -fx-font-size: 11.5px;
+}
+
+.ai-chat-input:focused {
+    -fx-border-color: rgba(56, 189, 248, 0.55);
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+}
+
+.ai-send-btn {
+    -fx-background-color: #0ea5e9;
+    -fx-background-insets: 0;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-padding: 7px 18px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.ai-send-btn:hover {
+    -fx-background-color: #38bdf8;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   6. FOCUS CLEANUP
+   ══════════════════════════════════════════════════════════════════════ */
+.button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.text-field:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   7. WINDOWS LEARNING ENVIRONMENT STYLES
+   ══════════════════════════════════════════════════════════════════════ */
+
+.win-env-root {
+    -fx-background-color: #050814;
+}
+
+.win-bg-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(5, 10, 24, 0.50) 0%,
+        rgba(4, 8, 20, 0.65) 60%,
+        rgba(3, 6, 16, 0.88) 100%);
+    -fx-min-width: 1200px;
+    -fx-min-height: 700px;
+}
+
+/* ─── Center OS Selector Pill ─────────────────────────────────────────── */
+.os-selector-pill {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-width: 1px;
+    -fx-border-radius: 24px;
+    -fx-background-radius: 24px;
+    -fx-padding: 3px 4px;
+}
+
+.os-tab-btn {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: rgba(215, 230, 250, 0.75);
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 500;
+    -fx-padding: 5px 14px;
+    -fx-cursor: hand;
+    -fx-border-radius: 18px;
+    -fx-background-radius: 18px;
+    -fx-border-width: 0;
+    -fx-graphic-text-gap: 8px;
+}
+
+.os-tab-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: #ffffff;
+}
+
+.os-tab-active {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(2, 132, 199, 0.45), 8, 0.1, 0, 0);
+}
+
+.os-tab-active:hover {
+    -fx-background-color: #0369a1;
+}
+
+/* ─── Left Sidebar ────────────────────────────────────────────────────── */
+.win-sidebar {
+    -fx-background-color: rgba(10, 15, 30, 0.88);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1px;
+    -fx-border-radius: 18px;
+    -fx-background-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 16, 0, 0, 4);
+}
+
+.win-sidebar-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-letter-spacing: 0.2px;
+}
+
+.win-sidebar-sub {
+    -fx-text-fill: rgba(165, 185, 215, 0.65);
+    -fx-font-size: 10px;
+}
+
+.win-nav-item {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: rgba(215, 230, 250, 0.75);
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-padding: 8px 12px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 10px;
+}
+
+.win-nav-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-text-fill: #ffffff;
+}
+
+.win-nav-item-active {
+    -fx-background-color: rgba(14, 165, 233, 0.18);
+    -fx-border-color: rgba(56, 189, 248, 0.65);
+    -fx-text-fill: #38bdf8;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.25), 6, 0.1, 0, 0);
+}
+
+.win-nav-icon-badge {
+    -fx-text-fill: #38bdf8;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.win-nav-emoji {
+    -fx-font-size: 13px;
+}
+
+/* ─── Window Frame (Terminal & Explorer) ──────────────────────────────── */
+.win-window-frame {
+    -fx-background-color: rgba(12, 16, 32, 0.90);
+    -fx-border-color: rgba(255, 255, 255, 0.10);
+    -fx-border-width: 1px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.50), 20, 0, 0, 6);
+}
+
+.win-window-titlebar {
+    -fx-background-color: rgba(16, 22, 40, 0.95);
+    -fx-border-color: rgba(255, 255, 255, 0.07);
+    -fx-border-width: 0 0 1 0;
+    -fx-border-radius: 14px 14px 0 0;
+    -fx-background-radius: 14px 14px 0 0;
+}
+
+.win-window-title-text {
+    -fx-text-fill: rgba(235, 245, 255, 0.88);
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 500;
+}
+
+.win-control-btn {
+    -fx-text-fill: rgba(200, 215, 235, 0.65);
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+    -fx-padding: 3px 6px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.win-control-btn:hover {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.win-control-close:hover {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #e11d48;
+}
+
+/* ─── Terminal Body & Footer ─────────────────────────────────────────── */
+.win-term-title-badge {
+    -fx-background-color: #0c0c0c;
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 1px 4px;
+}
+
+.win-term-badge-text {
+    -fx-text-fill: #38bdf8;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.win-term-scrollpane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.win-term-scrollpane > .viewport {
+    -fx-background-color: #0c0c0c;
+}
+
+.win-term-body {
+    -fx-background-color: #0c0c0c;
+}
+
+.win-term-text {
+    -fx-text-fill: #cccccc;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+}
+
+.win-term-command-echo {
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.win-term-prompt-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.win-term-input {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-padding: 0;
+}
+
+.win-term-input:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.win-term-footer {
+    -fx-background-color: rgba(14, 20, 36, 0.95);
+    -fx-border-color: rgba(255, 255, 255, 0.07);
+    -fx-border-width: 1 0 0 0;
+    -fx-border-radius: 0 0 14px 14px;
+    -fx-background-radius: 0 0 14px 14px;
+}
+
+.win-term-hint-icon {
+    -fx-font-size: 13px;
+}
+
+.win-term-hint-text {
+    -fx-text-fill: rgba(175, 195, 220, 0.65);
+    -fx-font-size: 11px;
+}
+
+.win-term-hint-code {
+    -fx-text-fill: #38bdf8;
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.win-run-example-box {
+    -fx-background-color: #0284c7;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(2, 132, 199, 0.35), 8, 0.1, 0, 0);
+}
+
+.win-run-example-btn {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 600;
+    -fx-font-size: 11px;
+    -fx-padding: 5px 12px;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.win-run-example-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+.win-example-dropdown-btn {
+    -fx-background-color: rgba(0, 0, 0, 0.18);
+    -fx-background-insets: 0;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10px;
+    -fx-padding: 5px 6px;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+
+.win-example-dropdown-btn:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.30);
+}
+
+/* ─── File Explorer ───────────────────────────────────────────────────── */
+.win-explorer-folder-icon {
+    -fx-font-size: 13px;
+}
+
+.win-explorer-toolbar {
+    -fx-background-color: rgba(16, 22, 40, 0.85);
+    -fx-border-color: rgba(255, 255, 255, 0.07);
+    -fx-border-width: 0 0 1 0;
+}
+
+.win-nav-arrow-btn {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: rgba(200, 215, 235, 0.65);
+    -fx-font-size: 12px;
+    -fx-padding: 3px 6px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+
+.win-nav-arrow-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: #ffffff;
+}
+
+.win-breadcrumb-bar {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.win-breadcrumb-item {
+    -fx-text-fill: rgba(200, 215, 235, 0.75);
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+
+.win-breadcrumb-item:hover {
+    -fx-text-fill: #ffffff;
+}
+
+.win-breadcrumb-active {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 600;
+}
+
+.win-breadcrumb-sep {
+    -fx-text-fill: rgba(150, 170, 200, 0.45);
+    -fx-font-size: 10px;
+}
+
+.win-new-btn {
+    -fx-background-color: #0284c7;
+    -fx-background-insets: 0;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 4px 12px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(2, 132, 199, 0.35), 6, 0.1, 0, 0);
+}
+
+.win-new-btn:hover {
+    -fx-background-color: #0369a1;
+}
+
+.win-view-mode-btn {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: rgba(200, 215, 235, 0.70);
+    -fx-font-size: 13px;
+    -fx-padding: 3px 6px;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+
+.win-explorer-body {
+    -fx-background-color: rgba(10, 14, 28, 0.90);
+    -fx-border-radius: 0 0 14px 14px;
+    -fx-background-radius: 0 0 14px 14px;
+}
+
+.win-quick-access-pane {
+    -fx-background-color: rgba(12, 16, 32, 0.65);
+    -fx-border-radius: 0 0 0 14px;
+    -fx-background-radius: 0 0 0 14px;
+}
+
+.win-quick-item {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: rgba(200, 215, 235, 0.70);
+    -fx-font-size: 11.5px;
+    -fx-padding: 5px 8px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+
+.win-quick-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-text-fill: #ffffff;
+}
+
+.win-quick-item-active {
+    -fx-background-color: rgba(14, 165, 233, 0.15);
+    -fx-text-fill: #38bdf8;
+    -fx-font-weight: 600;
+}
+
+.win-pane-divider {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+}
+
+.win-file-list-pane {
+    -fx-background-color: transparent;
+}
+
+.win-file-table-header {
+    -fx-background-color: rgba(16, 22, 40, 0.75);
+    -fx-border-color: rgba(255, 255, 255, 0.05);
+    -fx-border-width: 0 0 1 0;
+}
+
+.win-th-text {
+    -fx-text-fill: rgba(165, 185, 215, 0.60);
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+.win-files-scrollpane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.win-files-scrollpane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.win-files-scrollpane .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+}
+
+.win-files-container {
+    -fx-background-color: transparent;
+}
+
+.win-file-row {
+    -fx-background-color: transparent;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-cursor: hand;
+}
+
+.win-file-row:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+}
+
+.win-file-row-selected {
+    -fx-background-color: rgba(14, 165, 233, 0.20);
+    -fx-border-color: rgba(56, 189, 248, 0.40);
+    -fx-border-width: 1px;
+}
+
+.win-file-icon {
+    -fx-font-size: 13px;
+}
+
+.win-file-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11.5px;
+}
+
+.win-file-type {
+    -fx-text-fill: rgba(165, 185, 215, 0.65);
+    -fx-font-size: 11px;
+}
+
+.win-file-date {
+    -fx-text-fill: rgba(165, 185, 215, 0.65);
+    -fx-font-size: 11px;
+}
+
+.win-empty-folder-label {
+    -fx-text-fill: rgba(165, 185, 215, 0.50);
+    -fx-font-size: 11.5px;
+    -fx-padding: 12px;
+}
+
+/* ─── Back to Home Button ─────────────────────────────────────────────── */
+.win-back-home-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-width: 1px;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-text-fill: rgba(215, 230, 250, 0.85);
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 5px 14px;
+    -fx-cursor: hand;
+}
+
+.win-back-home-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: rgba(56, 189, 248, 0.45);
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.25), 8, 0.1, 0, 0);
+}
+
+/* ─── Empty Workspace Placeholder ─────────────────────────────────────── */
+.win-empty-workspace-pane {
+    -fx-background-color: rgba(10, 14, 28, 0.75);
+    -fx-border-color: rgba(255, 255, 255, 0.06);
+    -fx-border-width: 1px;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 18, 0, 0, 4);
+}
+
+.win-empty-ws-icon-box {
+    -fx-background-color: rgba(56, 189, 248, 0.10);
+    -fx-border-color: rgba(56, 189, 248, 0.25);
+    -fx-border-width: 1px;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-padding: 18px;
+    -fx-pref-width: 68px;
+    -fx-pref-height: 68px;
+    -fx-max-width: 68px;
+    -fx-max-height: 68px;
+    -fx-alignment: center;
+}
+
+.win-empty-ws-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-letter-spacing: 0.2px;
+}
+
+.win-empty-ws-sub {
+    -fx-text-fill: rgba(200, 215, 235, 0.75);
+    -fx-font-size: 12.5px;
+    -fx-text-alignment: center;
+}
+
+.win-empty-ws-hint {
+    -fx-text-fill: rgba(150, 175, 210, 0.50);
+    -fx-font-size: 11.5px;
+    -fx-text-alignment: center;
+}
+
+.win-empty-ws-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: rgba(230, 240, 255, 0.90);
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.win-empty-ws-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: rgba(56, 189, 248, 0.40);
+}
+
+.win-empty-ws-btn-primary {
+    -fx-background-color: #0284c7;
+    -fx-border-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(2, 132, 199, 0.40), 10, 0.1, 0, 0);
+}
+
+.win-empty-ws-btn-primary:hover {
+    -fx-background-color: #0ea5e9;
+    -fx-effect: dropshadow(gaussian, rgba(14, 165, 233, 0.60), 14, 0.15, 0, 0);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   LINUX LEARNING ENVIRONMENT (KALI / DRAGON DARK THEME WITH RED ACCENTS)
+   ══════════════════════════════════════════════════════════════════════ */
+
+.linux-env-root {
+    -fx-background-color: #050508;
+}
+
+.linux-bg-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(5, 5, 8, 0.45) 0%,
+        rgba(8, 5, 10, 0.65) 60%,
+        rgba(4, 3, 6, 0.92) 100%);
+    -fx-min-width: 1200px;
+    -fx-min-height: 700px;
+}
+
+.linux-top-nav {
+    -fx-background-color: rgba(12, 10, 14, 0.92);
+    -fx-border-color: rgba(244, 63, 94, 0.15);
+    -fx-border-width: 0 0 1 0;
+}
+
+.linux-back-home-btn {
+    -fx-background-color: rgba(244, 63, 94, 0.10);
+    -fx-border-color: rgba(244, 63, 94, 0.30);
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: #fda4af;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 4px 10px;
+    -fx-cursor: hand;
+}
+
+.linux-back-home-btn:hover {
+    -fx-background-color: rgba(244, 63, 94, 0.22);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: rgba(244, 63, 94, 0.60);
+}
+
+.os-tab-active-linux {
+    -fx-background-color: rgba(244, 63, 94, 0.20) !important;
+    -fx-border-color: rgba(244, 63, 94, 0.65) !important;
+    -fx-border-width: 1px !important;
+    -fx-border-radius: 18px !important;
+    -fx-background-radius: 18px !important;
+    -fx-text-fill: #ffffff !important;
+    -fx-font-weight: 700 !important;
+    -fx-effect: dropshadow(gaussian, rgba(244, 63, 94, 0.45), 10, 0.15, 0, 0);
+}
+
+.theme-btn-active-linux {
+    -fx-background-color: rgba(244, 63, 94, 0.18) !important;
+    -fx-border-color: rgba(244, 63, 94, 0.55) !important;
+    -fx-text-fill: #ffffff !important;
+    -fx-font-weight: 600 !important;
+}
+
+/* ─── Sidebar ─────────────────────────────────────────────────────────── */
+.linux-sidebar {
+    -fx-background-color: rgba(14, 12, 16, 0.85);
+    -fx-border-color: rgba(255, 255, 255, 0.07);
+    -fx-border-width: 1px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.40), 16, 0.15, 0, 4);
+}
+
+.linux-sidebar-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 800;
+}
+
+.linux-sidebar-desc {
+    -fx-text-fill: rgba(200, 180, 190, 0.65);
+    -fx-font-size: 10px;
+}
+
+.linux-nav-item {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: rgba(230, 220, 230, 0.82);
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-padding: 7px 10px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 8px;
+}
+
+.linux-nav-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-text-fill: #ffffff;
+}
+
+.linux-nav-item-active {
+    -fx-background-color: #e11d48 !important;
+    -fx-border-color: #fb7185 !important;
+    -fx-text-fill: #ffffff !important;
+    -fx-font-weight: 700 !important;
+    -fx-effect: dropshadow(gaussian, rgba(225, 29, 72, 0.45), 10, 0.12, 0, 0);
+}
+
+.linux-nav-badge {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-background-radius: 4px;
+    -fx-padding: 1px 4px;
+}
+
+.linux-nav-icon-badge {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 9.5px;
+    -fx-font-weight: 700;
+}
+
+.linux-nav-svg {
+    -fx-fill: rgba(240, 225, 235, 0.85);
+}
+
+.linux-nav-item-active .linux-nav-svg {
+    -fx-fill: #ffffff;
+}
+
+/* ─── Heading & Capsule ───────────────────────────────────────────────── */
+.linux-heading-plain {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+}
+
+.linux-heading-accent {
+    -fx-text-fill: #f43f5e;
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-effect: dropshadow(gaussian, rgba(244, 63, 94, 0.40), 8, 0.1, 0, 0);
+}
+
+.linux-heading-sub {
+    -fx-text-fill: rgba(200, 190, 205, 0.70);
+    -fx-font-size: 11.5px;
+}
+
+.linux-change-os-capsule {
+    -fx-background-color: rgba(18, 14, 20, 0.85);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 4px 12px;
+}
+
+.linux-capsule-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+.linux-capsule-sub {
+    -fx-text-fill: rgba(200, 180, 190, 0.60);
+    -fx-font-size: 9.5px;
+}
+
+.linux-change-os-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: rgba(240, 230, 240, 0.85);
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 3px 8px;
+    -fx-cursor: hand;
+}
+
+.linux-change-os-btn:hover {
+    -fx-background-color: rgba(244, 63, 94, 0.20);
+    -fx-border-color: rgba(244, 63, 94, 0.50);
+    -fx-text-fill: #ffffff;
+}
+
+/* ─── Window Frames (Terminal & File Explorer) ────────────────────────── */
+.linux-window-frame {
+    -fx-background-color: rgba(12, 10, 15, 0.88);
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 20, 0.15, 0, 6);
+}
+
+.linux-window-titlebar {
+    -fx-background-color: rgba(20, 16, 24, 0.95);
+    -fx-border-color: rgba(255, 255, 255, 0.06);
+    -fx-border-width: 0 0 1 0;
+    -fx-border-radius: 12px 12px 0 0;
+    -fx-background-radius: 12px 12px 0 0;
+}
+
+.linux-window-title-text {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.linux-term-title-badge {
+    -fx-background-color: #e11d48;
+    -fx-background-radius: 4px;
+    -fx-padding: 1px 5px;
+}
+
+.linux-term-badge-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.linux-control-btn {
+    -fx-text-fill: rgba(200, 190, 205, 0.65);
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-padding: 3px 6px;
+    -fx-background-radius: 4px;
+}
+
+.linux-control-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-text-fill: #ffffff;
+}
+
+.linux-control-close:hover {
+    -fx-background-color: #e11d48 !important;
+    -fx-text-fill: #ffffff !important;
+}
+
+/* ─── Terminal Body & Elements ────────────────────────────────────────── */
+.linux-term-scrollpane {
+    -fx-background: #08060a;
+    -fx-background-color: #08060a;
+    -fx-border-color: transparent;
+}
+
+.linux-term-scrollpane > .viewport {
+    -fx-background-color: #08060a;
+}
+
+.linux-term-body {
+    -fx-background-color: #08060a;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+}
+
+.linux-term-welcome {
+    -fx-text-fill: #f43f5e;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 700;
+}
+
+.linux-term-text {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+}
+
+.linux-term-command-echo {
+    -fx-text-fill: #4ade80;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.linux-term-prompt-label {
+    -fx-text-fill: #22c55e;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.linux-term-input {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f8fafc;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.linux-term-footer {
+    -fx-background-color: rgba(18, 14, 22, 0.95);
+    -fx-border-color: rgba(255, 255, 255, 0.06);
+    -fx-border-width: 1 0 0 0;
+    -fx-border-radius: 0 0 12px 12px;
+    -fx-background-radius: 0 0 12px 12px;
+}
+
+.linux-tool-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: rgba(220, 210, 225, 0.85);
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-padding: 4px 10px;
+    -fx-cursor: hand;
+}
+
+.linux-tool-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-text-fill: #ffffff;
+}
+
+.linux-run-example-box {
+    -fx-background-color: #e11d48;
+    -fx-background-radius: 7px;
+    -fx-effect: dropshadow(gaussian, rgba(225, 29, 72, 0.40), 10, 0.12, 0, 0);
+}
+
+.linux-run-example-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 700;
+    -fx-padding: 5px 12px;
+    -fx-cursor: hand;
+}
+
+.linux-run-example-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+.linux-example-dropdown-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 5px 6px;
+    -fx-cursor: hand;
+}
+
+.linux-example-dropdown-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ─── File Explorer ───────────────────────────────────────────────────── */
+.linux-explorer-toolbar {
+    -fx-background-color: rgba(18, 14, 22, 0.92);
+    -fx-border-color: rgba(255, 255, 255, 0.06);
+    -fx-border-width: 0 0 1 0;
+}
+
+.linux-nav-arrow-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: rgba(220, 210, 225, 0.85);
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 4px 8px;
+    -fx-cursor: hand;
+}
+
+.linux-nav-arrow-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: #ffffff;
+}
+
+.linux-breadcrumb-bar {
+    -fx-background-color: rgba(10, 8, 13, 0.90);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 3px 8px;
+}
+
+.linux-breadcrumb-item {
+    -fx-text-fill: rgba(200, 190, 205, 0.75);
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+}
+
+.linux-breadcrumb-item:hover {
+    -fx-text-fill: #ffffff;
+}
+
+.linux-breadcrumb-active {
+    -fx-text-fill: #f43f5e;
+    -fx-font-weight: 700;
+}
+
+.linux-breadcrumb-sep {
+    -fx-text-fill: rgba(160, 140, 160, 0.45);
+    -fx-font-size: 9.5px;
+}
+
+.linux-new-btn {
+    -fx-background-color: #e11d48;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 700;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px 12px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(225, 29, 72, 0.35), 8, 0.1, 0, 0);
+}
+
+.linux-new-btn:hover {
+    -fx-background-color: #f43f5e;
+}
+
+.linux-view-mode-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: rgba(220, 210, 225, 0.85);
+    -fx-font-size: 11px;
+    -fx-padding: 4px 8px;
+    -fx-cursor: hand;
+}
+
+.linux-view-mode-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ─── Explorer Left Sub-Sidebar ───────────────────────────────────────── */
+.linux-quick-access-pane {
+    -fx-background-color: rgba(14, 11, 17, 0.85);
+    -fx-border-radius: 0 0 0 12px;
+    -fx-background-radius: 0 0 0 12px;
+}
+
+.linux-quick-item {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: rgba(220, 210, 225, 0.80);
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-padding: 5px 8px;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 8px;
+}
+
+.linux-quick-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-text-fill: #ffffff;
+}
+
+.linux-quick-item-active {
+    -fx-background-color: rgba(225, 29, 72, 0.22) !important;
+    -fx-border-color: rgba(225, 29, 72, 0.55) !important;
+    -fx-text-fill: #ffffff !important;
+    -fx-font-weight: 700 !important;
+}
+
+.linux-quick-sep {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.linux-pane-divider {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Explorer File Table ─────────────────────────────────────────────── */
+.linux-file-list-pane {
+    -fx-background-color: rgba(10, 8, 12, 0.90);
+    -fx-border-radius: 0 0 12px 0;
+    -fx-background-radius: 0 0 12px 0;
+}
+
+.linux-file-table-header {
+    -fx-background-color: rgba(18, 14, 22, 0.90);
+    -fx-border-color: rgba(255, 255, 255, 0.05);
+    -fx-border-width: 0 0 1 0;
+}
+
+.linux-th-text {
+    -fx-text-fill: rgba(180, 165, 185, 0.65);
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 600;
+}
+
+.linux-files-scrollpane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.linux-files-scrollpane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.linux-files-container {
+    -fx-background-color: transparent;
+}
+
+.linux-file-row {
+    -fx-background-color: transparent;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.linux-file-row:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+}
+
+.linux-file-row-selected {
+    -fx-background-color: rgba(225, 29, 72, 0.22) !important;
+    -fx-border-color: rgba(225, 29, 72, 0.50) !important;
+    -fx-border-width: 1px !important;
+}
+
+.linux-file-name {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 500;
+}
+
+.linux-file-type {
+    -fx-text-fill: rgba(200, 190, 205, 0.70);
+    -fx-font-size: 10.5px;
+}
+
+.linux-file-size {
+    -fx-text-fill: rgba(180, 170, 185, 0.60);
+    -fx-font-size: 10.5px;
+}
+
+.linux-file-date {
+    -fx-text-fill: rgba(180, 170, 185, 0.60);
+    -fx-font-size: 10.5px;
+}
+
+.linux-empty-folder-label {
+    -fx-text-fill: rgba(180, 165, 185, 0.50);
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+    -fx-padding: 20px;
+}
+
+/* ─── Empty Workspace Placeholder ─────────────────────────────────────── */
+.linux-empty-workspace-pane {
+    -fx-background-color: rgba(12, 10, 15, 0.88);
+    -fx-border-color: rgba(244, 63, 94, 0.20);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+}
+
+.linux-empty-ws-icon-box {
+    -fx-background-color: rgba(225, 29, 72, 0.12);
+    -fx-border-color: rgba(225, 29, 72, 0.35);
+    -fx-border-width: 1px;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-padding: 18px;
+}
+
+.linux-empty-ws-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+}
+
+.linux-empty-ws-sub {
+    -fx-text-fill: rgba(220, 205, 220, 0.75);
+    -fx-font-size: 12.5px;
+}
+
+.linux-empty-ws-hint {
+    -fx-text-fill: rgba(180, 160, 180, 0.50);
+    -fx-font-size: 11.5px;
+}
+
+.linux-empty-ws-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-text-fill: rgba(240, 230, 245, 0.90);
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.linux-empty-ws-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: rgba(244, 63, 94, 0.40);
+}
+
+.linux-empty-ws-btn-primary {
+    -fx-background-color: #e11d48;
+    -fx-border-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(225, 29, 72, 0.40), 10, 0.1, 0, 0);
+}
+
+.linux-empty-ws-btn-primary:hover {
+    -fx-background-color: #f43f5e;
+    -fx-effect: dropshadow(gaussian, rgba(244, 63, 94, 0.60), 14, 0.15, 0, 0);
+}
+
+/* ─── Ask AI Linux Styling ────────────────────────────────────────────── */
+.linux-ask-ai-panel {
+    -fx-border-color: rgba(244, 63, 94, 0.25) !important;
+}
+
+.linux-ai-chat-icon-btn {
+    -fx-background-color: #e11d48 !important;
+    -fx-effect: dropshadow(gaussian, rgba(225, 29, 72, 0.45), 10, 0.12, 0, 0) !important;
+}
+
+.linux-ai-chat-icon-btn:hover {
+    -fx-background-color: #f43f5e !important;
+}
+
+.linux-ai-drawer {
+    -fx-border-color: rgba(244, 63, 94, 0.30) !important;
+}
+
+.linux-ai-drawer-title {
+    -fx-text-fill: #fda4af !important;
+}
+
+.linux-ai-send-btn {
+    -fx-background-color: #e11d48 !important;
+}
+
+.linux-ai-send-btn:hover {
+    -fx-background-color: #f43f5e !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   MACOS DESKTOP ENVIRONMENT — AUTHENTIC MACOS LOOK & FEEL
+   ══════════════════════════════════════════════════════════════════════ */
+
+.macos-desktop-root {
+    -fx-background-color: #0c1222;
+}
+
+.macos-bg-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(10, 15, 30, 0.15) 0%,
+        rgba(10, 15, 30, 0.25) 50%,
+        rgba(8, 12, 24, 0.45) 100%);
+    -fx-min-width: 1200px;
+    -fx-min-height: 700px;
+}
+
+/* ─── Top Menu Bar ────────────────────────────────────────────────────── */
+.mac-menubar {
+    -fx-background-color: rgba(22, 28, 42, 0.78);
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 8, 0.1, 0, 2);
+}
+
+.mac-apple-menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-padding: 2px 6px;
+    -fx-cursor: hand;
+}
+
+.mac-apple-menu .arrow-button {
+    -fx-padding: 0;
+    -fx-shape: "";
+}
+
+.mac-apple-menu .arrow {
+    -fx-padding: 0;
+    -fx-shape: "";
+    -fx-background-color: transparent;
+}
+
+.mac-menu-brand {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 800;
+    -fx-padding: 0 10px 0 4px;
+}
+
+.mac-menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(240, 245, 255, 0.88);
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 500;
+    -fx-padding: 2px 8px;
+    -fx-cursor: hand;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.mac-menu-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-text-fill: #ffffff;
+}
+
+.mac-status-svg {
+    -fx-fill: rgba(235, 242, 255, 0.88);
+    -fx-cursor: hand;
+}
+
+.mac-status-svg:hover {
+    -fx-fill: #ffffff;
+}
+
+.mac-clock-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
+/* ─── Desktop Icons ───────────────────────────────────────────────────── */
+.mac-desktop-icon {
+    -fx-cursor: hand;
+    -fx-padding: 4px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.mac-desktop-icon:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+.mac-desktop-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 6, 0.3, 0, 1);
+}
+
+.mac-icon-badge-blue {
+    -fx-background-color: linear-gradient(to bottom, #38bdf8, #0284c7);
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(2, 132, 199, 0.40), 10, 0.1, 0, 2);
+}
+
+.mac-icon-badge-trash {
+    -fx-background-color: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.15));
+    -fx-border-color: rgba(255, 255, 255, 0.50);
+    -fx-border-width: 1px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.30), 8, 0.1, 0, 2);
+}
+
+.mac-icon-badge-rocket {
+    -fx-background-color: linear-gradient(to bottom, #a855f7, #6b21a8);
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(168, 85, 247, 0.40), 10, 0.1, 0, 2);
+}
+
+.mac-icon-badge-chrome {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.30), 10, 0.1, 0, 2);
+}
+
+/* ─── Window Frames (macOS Glass Look) ────────────────────────────────── */
+.mac-window-frame {
+    -fx-background-color: rgba(25, 30, 44, 0.85);
+    -fx-border-color: rgba(255, 255, 255, 0.16);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 24, 0.2, 0, 8);
+}
+
+.mac-window-titlebar {
+    -fx-background-color: rgba(30, 36, 52, 0.92);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 0 0 1 0;
+    -fx-border-radius: 12px 12px 0 0;
+    -fx-background-radius: 12px 12px 0 0;
+    -fx-cursor: move;
+}
+
+.mac-window-title {
+    -fx-text-fill: rgba(235, 242, 255, 0.90);
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
+.mac-window-title-bold {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+/* Traffic Lights */
+.mac-traffic-close {
+    -fx-fill: #ff5f56;
+    -fx-stroke: rgba(0, 0, 0, 0.25);
+    -fx-stroke-width: 0.5px;
+    -fx-cursor: hand;
+}
+.mac-traffic-close:hover {
+    -fx-fill: #e0443e;
+}
+
+.mac-traffic-min {
+    -fx-fill: #ffbd2e;
+    -fx-stroke: rgba(0, 0, 0, 0.25);
+    -fx-stroke-width: 0.5px;
+    -fx-cursor: hand;
+}
+.mac-traffic-min:hover {
+    -fx-fill: #dea123;
+}
+
+.mac-traffic-max {
+    -fx-fill: #27c93f;
+    -fx-stroke: rgba(0, 0, 0, 0.25);
+    -fx-stroke-width: 0.5px;
+    -fx-cursor: hand;
+}
+.mac-traffic-max:hover {
+    -fx-fill: #1aab29;
+}
+
+.mac-nav-chevron {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: rgba(240, 245, 255, 0.85);
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-padding: 1px 7px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-cursor: hand;
+}
+.mac-nav-chevron:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+    -fx-text-fill: #ffffff;
+}
+
+.mac-view-switch-box {
+    -fx-background-color: rgba(0, 0, 0, 0.25);
+    -fx-border-color: rgba(255, 255, 255, 0.10);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 1px;
+}
+
+.mac-view-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(200, 215, 235, 0.70);
+    -fx-font-size: 10px;
+    -fx-padding: 3px 6px;
+    -fx-cursor: hand;
+}
+
+.mac-view-btn-active {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 4px;
+}
+
+.mac-search-box {
+    -fx-background-color: rgba(0, 0, 0, 0.30);
+    -fx-border-color: rgba(255, 255, 255, 0.10);
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 2px 6px;
+}
+
+.mac-search-icon {
+    -fx-font-size: 9px;
+}
+
+.mac-search-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10.5px;
+    -fx-padding: 1px 4px;
+    -fx-prompt-text-fill: rgba(180, 195, 215, 0.50);
+}
+
+/* ─── Finder Body & Grid ──────────────────────────────────────────────── */
+.mac-finder-sidebar {
+    -fx-background-color: rgba(20, 24, 36, 0.88);
+    -fx-border-radius: 0 0 0 12px;
+    -fx-background-radius: 0 0 0 12px;
+}
+
+.mac-sidebar-header {
+    -fx-text-fill: rgba(160, 175, 200, 0.60);
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-padding: 6px 8px 4px 8px;
+}
+
+.mac-sidebar-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(230, 240, 255, 0.85);
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-padding: 5px 8px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.mac-sidebar-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: #ffffff;
+}
+
+.mac-sidebar-item-active {
+    -fx-background-color: #0284c7 !important;
+    -fx-text-fill: #ffffff !important;
+    -fx-font-weight: 600 !important;
+}
+
+.mac-pane-divider {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.mac-finder-content-pane {
+    -fx-background-color: rgba(18, 22, 34, 0.90);
+    -fx-border-radius: 0 0 12px 0;
+    -fx-background-radius: 0 0 12px 0;
+}
+
+.mac-finder-scrollpane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.mac-finder-scrollpane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.mac-finder-icon-card {
+    -fx-background-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-padding: 6px;
+}
+
+.mac-finder-icon-card:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+}
+
+.mac-finder-icon-label {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-text-alignment: center;
+}
+
+/* ─── Terminal Window ─────────────────────────────────────────────────── */
+.mac-term-window {
+    -fx-background-color: rgba(15, 18, 26, 0.92);
+}
+
+.mac-term-scrollpane {
+    -fx-background: #080b12;
+    -fx-background-color: #080b12;
+    -fx-border-color: transparent;
+}
+.mac-term-scrollpane > .viewport {
+    -fx-background-color: #080b12;
+}
+
+.mac-term-body {
+    -fx-background-color: #080b12;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+}
+
+.mac-term-echo-green {
+    -fx-text-fill: #4ade80;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
+.mac-term-output {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 11.5px;
+}
+
+.mac-term-folder-list {
+    -fx-text-fill: #38bdf8;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
+.mac-term-input {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 11.5px;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+/* ─── System Monitor ──────────────────────────────────────────────────── */
+.mac-sysmon-window {
+    -fx-background-color: rgba(22, 26, 38, 0.88);
+}
+
+.mac-gauge-ring {
+    -fx-background-radius: 32px;
+    -fx-border-radius: 32px;
+    -fx-border-width: 4px;
+}
+
+.mac-gauge-cpu {
+    -fx-border-color: #38bdf8;
+    -fx-background-color: rgba(56, 189, 248, 0.12);
+}
+
+.mac-gauge-mem {
+    -fx-border-color: #22c55e;
+    -fx-background-color: rgba(34, 197, 94, 0.12);
+}
+
+.mac-gauge-disk {
+    -fx-border-color: #c084fc;
+    -fx-background-color: rgba(192, 132, 252, 0.12);
+}
+
+.mac-gauge-label {
+    -fx-text-fill: rgba(200, 215, 235, 0.70);
+    -fx-font-size: 9px;
+    -fx-font-weight: 600;
+}
+
+.mac-gauge-val {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: 800;
+}
+
+.mac-uptime-text {
+    -fx-text-fill: rgba(180, 195, 215, 0.65);
+    -fx-font-size: 10px;
+    -fx-font-family: "Consolas", monospace;
+}
+
+/* ─── Launchpad Window & App Cards ────────────────────────────────────── */
+.mac-launchpad-window {
+    -fx-background-color: rgba(24, 28, 42, 0.90);
+}
+
+.mac-launchpad-card {
+    -fx-cursor: hand;
+    -fx-padding: 6px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+.mac-launchpad-card:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+.mac-launchpad-label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 500;
+}
+
+.mac-app-icon-black {
+    -fx-background-color: #000000;
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(255, 255, 255, 0.20);
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+}
+.mac-app-icon-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+}
+
+.mac-app-icon-pulse {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(34, 197, 94, 0.40);
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+}
+
+.mac-app-icon-gear {
+    -fx-background-color: #475569;
+    -fx-background-radius: 10px;
+}
+
+.mac-app-icon-orange {
+    -fx-background-color: #f97316;
+    -fx-background-radius: 10px;
+}
+
+.mac-app-icon-yellow {
+    -fx-background-color: #fde047;
+    -fx-background-radius: 10px;
+}
+
+.mac-app-icon-blue {
+    -fx-background-color: #0284c7;
+    -fx-background-radius: 10px;
+}
+
+.mac-app-icon-purple {
+    -fx-background-color: #8b5cf6;
+    -fx-background-radius: 10px;
+}
+.mac-app-icon-i {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+}
+
+/* ─── Calculator Window ───────────────────────────────────────────────── */
+.mac-calc-window {
+    -fx-background-color: rgba(30, 35, 48, 0.95);
+}
+
+.mac-calc-display-box {
+    -fx-background-color: rgba(15, 18, 25, 0.80);
+}
+
+.mac-calc-display-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 28px;
+    -fx-font-weight: 400;
+}
+
+.mac-calc-btn {
+    -fx-background-color: #475569;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-pref-width: 48px;
+    -fx-pref-height: 40px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+.mac-calc-btn:hover {
+    -fx-background-color: #64748b;
+}
+
+.mac-calc-btn-fn {
+    -fx-background-color: #334155;
+}
+.mac-calc-btn-op {
+    -fx-background-color: #f97316;
+    -fx-font-weight: 700;
+}
+.mac-calc-btn-op:hover {
+    -fx-background-color: #fb923c;
+}
+.mac-calc-btn-zero {
+    -fx-pref-width: 100px;
+}
+
+/* ─── Notes Window ────────────────────────────────────────────────────── */
+.mac-notes-window {
+    -fx-background-color: #fef08a;
+    -fx-border-color: #fde047;
+}
+
+.mac-notes-textarea {
+    -fx-background-color: transparent;
+    -fx-text-fill: #713f12;
+    -fx-font-size: 12px;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-padding: 8px;
+}
+
+/* ─── Settings Window ─────────────────────────────────────────────────── */
+.mac-settings-header {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+.mac-settings-sub {
+    -fx-text-fill: rgba(200, 215, 235, 0.70);
+    -fx-font-size: 11px;
+}
+
+.mac-pill-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-width: 1px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 4px 14px;
+    -fx-cursor: hand;
+}
+.mac-pill-btn-active {
+    -fx-background-color: #0284c7;
+    -fx-border-color: #38bdf8;
+    -fx-text-fill: #ffffff;
+}
+
+.mac-btn-primary {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 600;
+    -fx-padding: 6px 14px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+/* ─── Bottom Dock ─────────────────────────────────────────────────────── */
+.mac-dock {
+    -fx-background-color: rgba(24, 30, 45, 0.55);
+    -fx-border-color: rgba(255, 255, 255, 0.18);
+    -fx-border-width: 1px;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 20, 0.15, 0, 8);
+}
+
+.mac-dock-item {
+    -fx-cursor: hand;
+    -fx-padding: 2px;
+}
+
+.mac-dock-sep {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}

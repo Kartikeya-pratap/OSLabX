@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.canvas.Canvas?>
+
+<StackPane fx:id="rootPane" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.oslabx.MacOSDesktopController"
+           prefWidth="1200" prefHeight="700"
+           styleClass="root-pane, macos-desktop-root">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LAYER 1: Authentic macOS Big Sur / Catalina Coastal Wallpaper
+         ═══════════════════════════════════════════════════════════════ -->
+    <ImageView fx:id="bgImageView" fitWidth="1200" fitHeight="700"
+               preserveRatio="false" smooth="true"/>
+
+    <!-- Subtle vignette overlay -->
+    <Pane mouseTransparent="true" styleClass="macos-bg-overlay"
+          prefWidth="1200" prefHeight="700"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LAYER 2: Interactive Desktop Canvas with Windows & Dock
+         ═══════════════════════════════════════════════════════════════ -->
+    <Pane fx:id="desktopPane" prefWidth="1200" prefHeight="700">
+
+        <!-- ───────────────────────────────────────────────────────────
+             A. TOP MENU BAR (Translucent frosted glass bar)
+             ─────────────────────────────────────────────────────────── -->
+        <HBox alignment="CENTER_LEFT" styleClass="mac-menubar" prefWidth="1200" prefHeight="28" layoutX="0" layoutY="0">
+            <padding><Insets top="0" right="16" bottom="0" left="14"/></padding>
+
+            <!-- Apple Menu Button with System actions -->
+            <MenuButton fx:id="menuApple" styleClass="mac-apple-menu">
+                <graphic>
+                    <SVGPath content="M15.5 15.8c-.7 1-1.4 2-2.5 2-1 0-1.4-.6-2.6-.6-1.2 0-1.6.6-2.6.6-1.1 0-1.9-1.1-2.6-2-1.4-2.1-2.5-5.9-1-8.4.7-1.2 2-2 3.4-2 1 0 2 .7 2.6.7.6 0 1.8-.9 3.1-.7.5 0 2 .2 3 1.6-.1.1-1.8 1-1.7 3.1 0 2.5 2.1 3.3 2.2 3.4-.1.1-.3 1.1-1.1 2.3zM13.2 5.1c.5-.6.8-1.5.7-2.3-.7 0-1.6.4-2.1 1-.5.5-.8 1.4-.7 2.2.8.1 1.6-.4 2.1-.9z"
+                             fill="#ffffff" scaleX="0.75" scaleY="0.75"/>
+                </graphic>
+                <items>
+                    <MenuItem text="About OSLabX" onAction="#showAboutDialog"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="System Settings..." onAction="#openSettings"/>
+                    <MenuItem text="Open Terminal" onAction="#openTerminal"/>
+                    <MenuItem text="Open Finder" onAction="#openFinder"/>
+                    <MenuItem text="Open Launchpad" onAction="#openLaunchpad"/>
+                    <MenuItem text="Open System Monitor" onAction="#openSystemMonitor"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Switch to Windows Environment" onAction="#switchToWindows"/>
+                    <MenuItem text="Switch to Linux Environment" onAction="#switchToLinux"/>
+                    <MenuItem text="Return to OS Selection (Home)" onAction="#returnToHome"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Restart Simulation" onAction="#returnToHome"/>
+                </items>
+            </MenuButton>
+
+            <!-- App Wordmark -->
+            <Label text="OSLabX" styleClass="mac-menu-brand"/>
+
+            <!-- Standard macOS Menus -->
+            <HBox spacing="2" alignment="CENTER_LEFT">
+                <Button text="File" styleClass="mac-menu-item" onAction="#openFinder"/>
+                <Button text="Edit" styleClass="mac-menu-item"/>
+                <Button text="View" styleClass="mac-menu-item" onAction="#openLaunchpad"/>
+                <Button text="Window" styleClass="mac-menu-item" onAction="#openSystemMonitor"/>
+                <Button text="Help" styleClass="mac-menu-item" onAction="#showAboutDialog"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Right System Indicators: Wi-Fi, Search, Date & Time -->
+            <HBox spacing="14" alignment="CENTER_RIGHT">
+                <!-- Wi-Fi Vector Icon -->
+                <SVGPath content="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"
+                         scaleX="0.55" scaleY="0.55" styleClass="mac-status-svg"/>
+
+                <!-- Search / Spotlight Vector Icon -->
+                <SVGPath content="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                         scaleX="0.6" scaleY="0.6" styleClass="mac-status-svg" onMouseClicked="#openLaunchpad"/>
+
+                <!-- Control Center Vector Icon -->
+                <SVGPath content="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"
+                         scaleX="0.55" scaleY="0.55" styleClass="mac-status-svg" onMouseClicked="#openSettings"/>
+
+                <!-- Live Clock -->
+                <Label fx:id="lblClock" text="Sat, Nov 22  10:24 AM" styleClass="mac-clock-label"/>
+            </HBox>
+        </HBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             B. DESKTOP ICONS (Top Left Vertical Arrangement)
+             ─────────────────────────────────────────────────────────── -->
+        <VBox spacing="18" layoutX="24" layoutY="46" alignment="TOP_CENTER">
+            <!-- This PC (Finder Face Icon) -->
+            <VBox alignment="CENTER" spacing="4" styleClass="mac-desktop-icon" onMouseClicked="#openThisPc">
+                <StackPane prefWidth="54" prefHeight="54" styleClass="mac-icon-badge-blue">
+                    <SVGPath content="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-4-9c.6 0 1-.4 1-1s-.4-1-1-1-1 .4-1 1 .4 1 1 1zm8 0c.6 0 1-.4 1-1s-.4-1-1-1-1 .4-1 1 .4 1 1 1zm-4 5.5c2.3 0 3.8-1.3 4.2-2.5H7.8c.4 1.2 1.9 2.5 4.2 2.5z"
+                             scaleX="1.4" scaleY="1.4" fill="#ffffff"/>
+                </StackPane>
+                <Label text="This PC" styleClass="mac-desktop-label"/>
+            </VBox>
+
+            <!-- Projects (Folder Icon) -->
+            <VBox alignment="CENTER" spacing="4" styleClass="mac-desktop-icon" onMouseClicked="#openProjects">
+                <StackPane prefWidth="54" prefHeight="54">
+                    <SVGPath content="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                             scaleX="1.8" scaleY="1.8" fill="#38bdf8"/>
+                </StackPane>
+                <Label text="Projects" styleClass="mac-desktop-label"/>
+            </VBox>
+
+            <!-- Recycle Bin (Trash Icon) -->
+            <VBox alignment="CENTER" spacing="4" styleClass="mac-desktop-icon" onMouseClicked="#openTrash">
+                <StackPane prefWidth="54" prefHeight="54" styleClass="mac-icon-badge-trash">
+                    <SVGPath content="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+                             scaleX="1.3" scaleY="1.3" fill="#ffffff"/>
+                </StackPane>
+                <Label text="Recycle Bin" styleClass="mac-desktop-label"/>
+            </VBox>
+        </VBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             C. FLOATING WINDOW: FINDER (Simulated)
+             ─────────────────────────────────────────────────────────── -->
+        <VBox fx:id="windowFinder" layoutX="162" layoutY="68" prefWidth="590" prefHeight="380"
+              styleClass="mac-window-frame">
+
+            <!-- Titlebar -->
+            <HBox fx:id="finderTitleBar" alignment="CENTER_LEFT" styleClass="mac-window-titlebar" prefHeight="38" minHeight="38">
+                <padding><Insets top="0" right="14" bottom="0" left="14"/></padding>
+
+                <!-- Traffic Light Window Controls -->
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Circle fx:id="btnFinderCloseCircle" radius="6" styleClass="mac-traffic-close" onMouseClicked="#closeFinder"/>
+                    <Circle fx:id="btnFinderMinCircle" radius="6" styleClass="mac-traffic-min" onMouseClicked="#closeFinder"/>
+                    <Circle fx:id="btnFinderMaxCircle" radius="6" styleClass="mac-traffic-max" onMouseClicked="#openFinder"/>
+                </HBox>
+
+                <Region prefWidth="16"/>
+
+                <!-- Navigation Arrows & Title -->
+                <HBox spacing="4" alignment="CENTER_LEFT">
+                    <Button text="‹" styleClass="mac-nav-chevron" onAction="#finderBack"/>
+                    <Button text="›" styleClass="mac-nav-chevron" onAction="#finderForward"/>
+                </HBox>
+
+                <Region prefWidth="12"/>
+                <Label text="Finder" styleClass="mac-window-title-bold"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- View Switchers (Grid, List, Column) -->
+                <HBox styleClass="mac-view-switch-box" alignment="CENTER" spacing="2">
+                    <Button text="⊞" styleClass="mac-view-btn, mac-view-btn-active"/>
+                    <Button text="☰" styleClass="mac-view-btn"/>
+                    <Button text="|||" styleClass="mac-view-btn"/>
+                </HBox>
+
+                <Region prefWidth="12"/>
+
+                <!-- Search Input -->
+                <HBox alignment="CENTER_LEFT" styleClass="mac-search-box" prefWidth="130">
+                    <Label text="🔍" styleClass="mac-search-icon"/>
+                    <TextField fx:id="txtFinderSearch" promptText="Search..." styleClass="mac-search-field" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </HBox>
+
+            <!-- Finder Body: Split Sidebar & Content -->
+            <HBox VBox.vgrow="ALWAYS" spacing="0">
+                <!-- Left Sidebar -->
+                <VBox styleClass="mac-finder-sidebar" prefWidth="140" minWidth="140" maxWidth="140" spacing="2">
+                    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+                    <Label text="Favorites" styleClass="mac-sidebar-header"/>
+
+                    <Button fx:id="navFinderHome" text="🏠  Home" styleClass="mac-sidebar-item, mac-sidebar-item-active" maxWidth="Infinity" alignment="BASELINE_LEFT"/>
+                    <Button fx:id="navFinderDesktop" text="🖥  Desktop" styleClass="mac-sidebar-item" maxWidth="Infinity" alignment="BASELINE_LEFT"/>
+                    <Button fx:id="navFinderDocuments" text="📄  Documents" styleClass="mac-sidebar-item" maxWidth="Infinity" alignment="BASELINE_LEFT"/>
+                    <Button fx:id="navFinderDownloads" text="⬇  Downloads" styleClass="mac-sidebar-item" maxWidth="Infinity" alignment="BASELINE_LEFT"/>
+                    <Button fx:id="navFinderPictures" text="🖼  Pictures" styleClass="mac-sidebar-item" maxWidth="Infinity" alignment="BASELINE_LEFT"/>
+                    <Button fx:id="navFinderMusic" text="🎵  Music" styleClass="mac-sidebar-item" maxWidth="Infinity" alignment="BASELINE_LEFT"/>
+                    <Button fx:id="navFinderVideos" text="🎬  Videos" styleClass="mac-sidebar-item" maxWidth="Infinity" alignment="BASELINE_LEFT"/>
+                </VBox>
+
+                <!-- Divider -->
+                <Pane prefWidth="1" minWidth="1" maxWidth="1" styleClass="mac-pane-divider" VBox.vgrow="ALWAYS"/>
+
+                <!-- Main File Content (FlowPane matching reference grid) -->
+                <VBox HBox.hgrow="ALWAYS" styleClass="mac-finder-content-pane">
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="mac-finder-scrollpane">
+                        <FlowPane fx:id="finderIconGrid" hgap="18" vgap="18" styleClass="mac-finder-grid">
+                            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                            <!-- Dynamic file / folder icon cards populated by controller -->
+                        </FlowPane>
+                    </ScrollPane>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             D. FLOATING WINDOW: TERMINAL (zsh)
+             ─────────────────────────────────────────────────────────── -->
+        <VBox fx:id="windowTerminal" layoutX="24" layoutY="440" prefWidth="450" prefHeight="220"
+              styleClass="mac-window-frame, mac-term-window">
+
+            <!-- Titlebar -->
+            <HBox fx:id="termTitleBar" alignment="CENTER_LEFT" styleClass="mac-window-titlebar" prefHeight="32" minHeight="32">
+                <padding><Insets top="0" right="14" bottom="0" left="14"/></padding>
+
+                <!-- Traffic Lights -->
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Circle radius="6" styleClass="mac-traffic-close" onMouseClicked="#closeTerminal"/>
+                    <Circle radius="6" styleClass="mac-traffic-min" onMouseClicked="#closeTerminal"/>
+                    <Circle radius="6" styleClass="mac-traffic-max" onMouseClicked="#openTerminal"/>
+                </HBox>
+
+                <Region prefWidth="14"/>
+                <Label text="Terminal" styleClass="mac-window-title"/>
+            </HBox>
+
+            <!-- Terminal Output Scrollable Area -->
+            <ScrollPane fx:id="termScrollPane" VBox.vgrow="ALWAYS" fitToWidth="true" styleClass="mac-term-scrollpane">
+                <VBox fx:id="termLinesContainer" styleClass="mac-term-body" spacing="3">
+                    <padding><Insets top="8" right="12" bottom="8" left="12"/></padding>
+
+                    <!-- Initial Simulated Session Matching Reference -->
+                    <Label text="macos@OSLabX:~$ pwd" styleClass="mac-term-echo-green"/>
+                    <Label text="/Users/macos" styleClass="mac-term-output"/>
+                    <Region prefHeight="4"/>
+                    <Label text="macos@OSLabX:~$ ls" styleClass="mac-term-echo-green"/>
+                    <Label text="Desktop   Documents   Downloads   Projects" styleClass="mac-term-folder-list"/>
+                    <Label text="Pictures  Music       Videos" styleClass="mac-term-folder-list"/>
+                    <Region prefHeight="4"/>
+
+                    <!-- Interactive Active Prompt Line -->
+                    <HBox fx:id="activePromptBox" alignment="CENTER_LEFT" spacing="4">
+                        <Label fx:id="lblPrompt" text="macos@OSLabX:~$ " styleClass="mac-term-echo-green"/>
+                        <TextField fx:id="termInput" styleClass="mac-term-input" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             E. FLOATING WINDOW: SYSTEM MONITOR
+             ─────────────────────────────────────────────────────────── -->
+        <VBox fx:id="windowSysMon" layoutX="760" layoutY="68" prefWidth="410" prefHeight="230"
+              styleClass="mac-window-frame, mac-sysmon-window">
+
+            <!-- Titlebar -->
+            <HBox fx:id="sysMonTitleBar" alignment="CENTER_LEFT" styleClass="mac-window-titlebar" prefHeight="32" minHeight="32">
+                <padding><Insets top="0" right="14" bottom="0" left="14"/></padding>
+
+                <!-- Traffic Lights -->
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Circle radius="6" styleClass="mac-traffic-close" onMouseClicked="#closeSystemMonitor"/>
+                    <Circle radius="6" styleClass="mac-traffic-min" onMouseClicked="#closeSystemMonitor"/>
+                    <Circle radius="6" styleClass="mac-traffic-max" onMouseClicked="#openSystemMonitor"/>
+                </HBox>
+
+                <Region prefWidth="12"/>
+                <Label text="📊 System Monitor" styleClass="mac-window-title"/>
+            </HBox>
+
+            <!-- Gauges Row: CPU, Memory, Disk -->
+            <HBox alignment="CENTER" spacing="28" styleClass="mac-sysmon-gauges">
+                <padding><Insets top="14" right="16" bottom="10" left="16"/></padding>
+
+                <!-- CPU Circular Ring -->
+                <VBox alignment="CENTER" spacing="4">
+                    <StackPane fx:id="cpuRingPane" prefWidth="64" prefHeight="64" styleClass="mac-gauge-ring, mac-gauge-cpu">
+                        <VBox alignment="CENTER">
+                            <Label text="CPU" styleClass="mac-gauge-label"/>
+                            <Label fx:id="lblCpuVal" text="12%" styleClass="mac-gauge-val"/>
+                        </VBox>
+                    </StackPane>
+                </VBox>
+
+                <!-- Memory Circular Ring -->
+                <VBox alignment="CENTER" spacing="4">
+                    <StackPane fx:id="memRingPane" prefWidth="64" prefHeight="64" styleClass="mac-gauge-ring, mac-gauge-mem">
+                        <VBox alignment="CENTER">
+                            <Label text="Memory" styleClass="mac-gauge-label"/>
+                            <Label fx:id="lblMemVal" text="48%" styleClass="mac-gauge-val"/>
+                        </VBox>
+                    </StackPane>
+                </VBox>
+
+                <!-- Disk Circular Ring -->
+                <VBox alignment="CENTER" spacing="4">
+                    <StackPane fx:id="diskRingPane" prefWidth="64" prefHeight="64" styleClass="mac-gauge-ring, mac-gauge-disk">
+                        <VBox alignment="CENTER">
+                            <Label text="Disk" styleClass="mac-gauge-label"/>
+                            <Label fx:id="lblDiskVal" text="32%" styleClass="mac-gauge-val"/>
+                        </VBox>
+                    </StackPane>
+                </VBox>
+            </HBox>
+
+            <!-- Activity Sparkline Wave Graph -->
+            <StackPane alignment="CENTER" VBox.vgrow="ALWAYS">
+                <padding><Insets top="0" right="16" bottom="6" left="16"/></padding>
+                <Canvas fx:id="sysMonCanvas" width="378" height="54"/>
+            </StackPane>
+
+            <!-- Uptime Footer -->
+            <HBox alignment="CENTER_RIGHT" styleClass="mac-sysmon-footer">
+                <padding><Insets top="2" right="16" bottom="8" left="16"/></padding>
+                <Label fx:id="lblUptime" text="Uptime: 00:42:17" styleClass="mac-uptime-text"/>
+            </HBox>
+        </VBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             F. FLOATING WINDOW: LAUNCHPAD
+             ─────────────────────────────────────────────────────────── -->
+        <VBox fx:id="windowLaunchpad" layoutX="650" layoutY="330" prefWidth="460" prefHeight="290"
+              styleClass="mac-window-frame, mac-launchpad-window">
+
+            <!-- Titlebar -->
+            <HBox fx:id="launchpadTitleBar" alignment="CENTER_LEFT" styleClass="mac-window-titlebar" prefHeight="36" minHeight="36">
+                <padding><Insets top="0" right="14" bottom="0" left="14"/></padding>
+
+                <!-- Traffic Lights -->
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Circle radius="6" styleClass="mac-traffic-close" onMouseClicked="#closeLaunchpad"/>
+                    <Circle radius="6" styleClass="mac-traffic-min" onMouseClicked="#closeLaunchpad"/>
+                    <Circle radius="6" styleClass="mac-traffic-max" onMouseClicked="#openLaunchpad"/>
+                </HBox>
+
+                <Region prefWidth="12"/>
+                <Label text="Launchpad" styleClass="mac-window-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Search Input -->
+                <HBox alignment="CENTER_LEFT" styleClass="mac-search-box" prefWidth="150">
+                    <Label text="🔍" styleClass="mac-search-icon"/>
+                    <TextField fx:id="txtLaunchpadSearch" promptText="Search Apps..." styleClass="mac-search-field" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </HBox>
+
+            <!-- 8 App Icons Grid matching reference -->
+            <FlowPane fx:id="launchpadGrid" hgap="22" vgap="18" alignment="CENTER" VBox.vgrow="ALWAYS">
+                <padding><Insets top="16" right="18" bottom="18" left="18"/></padding>
+
+                <!-- 1. Terminal -->
+                <VBox fx:id="appTerminal" alignment="CENTER" spacing="5" styleClass="mac-launchpad-card" onMouseClicked="#openTerminal">
+                    <StackPane prefWidth="46" prefHeight="46" styleClass="mac-app-icon-black">
+                        <Label text="&gt;_" styleClass="mac-app-icon-text"/>
+                    </StackPane>
+                    <Label text="Terminal" styleClass="mac-launchpad-label"/>
+                </VBox>
+
+                <!-- 2. File Explorer -->
+                <VBox fx:id="appFinder" alignment="CENTER" spacing="5" styleClass="mac-launchpad-card" onMouseClicked="#openFinder">
+                    <StackPane prefWidth="46" prefHeight="46">
+                        <SVGPath content="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                                 scaleX="1.6" scaleY="1.6" fill="#38bdf8"/>
+                    </StackPane>
+                    <Label text="File Explorer" styleClass="mac-launchpad-label"/>
+                </VBox>
+
+                <!-- 3. System Monitor -->
+                <VBox fx:id="appSysMon" alignment="CENTER" spacing="5" styleClass="mac-launchpad-card" onMouseClicked="#openSystemMonitor">
+                    <StackPane prefWidth="46" prefHeight="46" styleClass="mac-app-icon-pulse">
+                        <SVGPath content="M3 13h2l3-8 4 14 3-8h6" scaleX="1.2" scaleY="1.2" fill="transparent" stroke="#22c55e" strokeWidth="2"/>
+                    </StackPane>
+                    <Label text="System Monitor" styleClass="mac-launchpad-label"/>
+                </VBox>
+
+                <!-- 4. Settings -->
+                <VBox fx:id="appSettings" alignment="CENTER" spacing="5" styleClass="mac-launchpad-card" onMouseClicked="#openSettings">
+                    <StackPane prefWidth="46" prefHeight="46" styleClass="mac-app-icon-gear">
+                        <SVGPath content="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"
+                                 scaleX="1.2" scaleY="1.2" fill="#ffffff"/>
+                    </StackPane>
+                    <Label text="Settings" styleClass="mac-launchpad-label"/>
+                </VBox>
+
+                <!-- 5. Calculator -->
+                <VBox fx:id="appCalc" alignment="CENTER" spacing="5" styleClass="mac-launchpad-card" onMouseClicked="#openCalculator">
+                    <StackPane prefWidth="46" prefHeight="46" styleClass="mac-app-icon-orange">
+                        <SVGPath content="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"
+                                 scaleX="1.2" scaleY="1.2" fill="#ffffff"/>
+                    </StackPane>
+                    <Label text="Calculator" styleClass="mac-launchpad-label"/>
+                </VBox>
+
+                <!-- 6. Notes -->
+                <VBox fx:id="appNotes" alignment="CENTER" spacing="5" styleClass="mac-launchpad-card" onMouseClicked="#openNotes">
+                    <StackPane prefWidth="46" prefHeight="46" styleClass="mac-app-icon-yellow">
+                        <SVGPath content="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"
+                                 scaleX="1.2" scaleY="1.2" fill="#854d0e"/>
+                    </StackPane>
+                    <Label text="Notes" styleClass="mac-launchpad-label"/>
+                </VBox>
+
+                <!-- 7. Browser -->
+                <VBox fx:id="appBrowser" alignment="CENTER" spacing="5" styleClass="mac-launchpad-card" onMouseClicked="#showAboutDialog">
+                    <StackPane prefWidth="46" prefHeight="46" styleClass="mac-app-icon-blue">
+                        <SVGPath content="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+                                 scaleX="1.2" scaleY="1.2" fill="#ffffff"/>
+                    </StackPane>
+                    <Label text="Browser" styleClass="mac-launchpad-label"/>
+                </VBox>
+
+                <!-- 8. About -->
+                <VBox fx:id="appAbout" alignment="CENTER" spacing="5" styleClass="mac-launchpad-card" onMouseClicked="#showAboutDialog">
+                    <StackPane prefWidth="46" prefHeight="46" styleClass="mac-app-icon-purple">
+                        <Label text="i" styleClass="mac-app-icon-i"/>
+                    </StackPane>
+                    <Label text="About" styleClass="mac-launchpad-label"/>
+                </VBox>
+            </FlowPane>
+        </VBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             G. FLOATING WINDOW: CALCULATOR
+             ─────────────────────────────────────────────────────────── -->
+        <VBox fx:id="windowCalc" layoutX="480" layoutY="160" prefWidth="230" prefHeight="310"
+              styleClass="mac-window-frame, mac-calc-window" visible="false" managed="false">
+
+            <!-- Titlebar -->
+            <HBox fx:id="calcTitleBar" alignment="CENTER_LEFT" styleClass="mac-window-titlebar" prefHeight="30" minHeight="30">
+                <padding><Insets top="0" right="10" bottom="0" left="10"/></padding>
+                <HBox spacing="6">
+                    <Circle radius="5" styleClass="mac-traffic-close" onMouseClicked="#closeCalculator"/>
+                    <Circle radius="5" styleClass="mac-traffic-min" onMouseClicked="#closeCalculator"/>
+                    <Circle radius="5" styleClass="mac-traffic-max"/>
+                </HBox>
+                <Region prefWidth="10"/>
+                <Label text="Calculator" styleClass="mac-window-title"/>
+            </HBox>
+
+            <!-- Display -->
+            <HBox alignment="CENTER_RIGHT" styleClass="mac-calc-display-box" prefHeight="50">
+                <padding><Insets top="4" right="12" bottom="4" left="12"/></padding>
+                <Label fx:id="lblCalcDisplay" text="0" styleClass="mac-calc-display-text"/>
+            </HBox>
+
+            <!-- Keypad Grid -->
+            <GridPane hgap="4" vgap="4" alignment="CENTER" VBox.vgrow="ALWAYS">
+                <padding><Insets top="4" right="8" bottom="8" left="8"/></padding>
+
+                <Button text="AC" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-fn" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Button text="+/-" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-fn" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Button text="\%" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-fn" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <Button text="÷" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-op" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Button text="7" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Button text="8" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Button text="9" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <Button text="×" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-op" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Button text="4" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Button text="5" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Button text="6" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <Button text="-" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-op" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                <Button text="1" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Button text="2" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Button text="3" onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                <Button text="+" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-op" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+                <Button text="0" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-zero" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2"/>
+                <Button text="." onAction="#handleCalcBtn" styleClass="mac-calc-btn" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+                <Button text="=" onAction="#handleCalcBtn" styleClass="mac-calc-btn, mac-calc-btn-op" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+            </GridPane>
+        </VBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             H. FLOATING WINDOW: NOTES
+             ─────────────────────────────────────────────────────────── -->
+        <VBox fx:id="windowNotes" layoutX="420" layoutY="170" prefWidth="350" prefHeight="260"
+              styleClass="mac-window-frame, mac-notes-window" visible="false" managed="false">
+
+            <!-- Titlebar -->
+            <HBox fx:id="notesTitleBar" alignment="CENTER_LEFT" styleClass="mac-window-titlebar" prefHeight="30" minHeight="30">
+                <padding><Insets top="0" right="10" bottom="0" left="10"/></padding>
+                <HBox spacing="6">
+                    <Circle radius="5" styleClass="mac-traffic-close" onMouseClicked="#closeNotes"/>
+                    <Circle radius="5" styleClass="mac-traffic-min" onMouseClicked="#closeNotes"/>
+                    <Circle radius="5" styleClass="mac-traffic-max"/>
+                </HBox>
+                <Region prefWidth="10"/>
+                <Label text="Notes" styleClass="mac-window-title"/>
+            </HBox>
+
+            <!-- Notepad Text Area -->
+            <TextArea fx:id="txtNotesArea" wrapText="true" VBox.vgrow="ALWAYS" styleClass="mac-notes-textarea"
+                      text="OSLabX macOS Study Notes&#10;========================&#10;• Unix Kernel: Darwin 23.5.0&#10;• Shell: /bin/zsh&#10;• Virtual Filesystem: Synced with Finder&#10;• Ready for laboratory experiments."/>
+        </VBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             I. FLOATING WINDOW: SETTINGS
+             ─────────────────────────────────────────────────────────── -->
+        <VBox fx:id="windowSettings" layoutX="440" layoutY="160" prefWidth="360" prefHeight="280"
+              styleClass="mac-window-frame" visible="false" managed="false">
+
+            <!-- Titlebar -->
+            <HBox fx:id="settingsTitleBar" alignment="CENTER_LEFT" styleClass="mac-window-titlebar" prefHeight="32" minHeight="32">
+                <padding><Insets top="0" right="10" bottom="0" left="10"/></padding>
+                <HBox spacing="6">
+                    <Circle radius="5" styleClass="mac-traffic-close" onMouseClicked="#closeSettings"/>
+                    <Circle radius="5" styleClass="mac-traffic-min" onMouseClicked="#closeSettings"/>
+                    <Circle radius="5" styleClass="mac-traffic-max"/>
+                </HBox>
+                <Region prefWidth="10"/>
+                <Label text="System Settings" styleClass="mac-window-title"/>
+            </HBox>
+
+            <!-- Settings Content -->
+            <VBox spacing="14" VBox.vgrow="ALWAYS">
+                <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+
+                <Label text="Appearance" styleClass="mac-settings-header"/>
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <Button text="Dark" styleClass="mac-pill-btn, mac-pill-btn-active" onAction="#openSettings"/>
+                    <Button text="Light" styleClass="mac-pill-btn" onAction="#openSettings"/>
+                </HBox>
+
+                <Separator/>
+
+                <Label text="Environment Simulation" styleClass="mac-settings-header"/>
+                <Label text="Sandbox Status: In-Memory Safe Virtual Filesystem" styleClass="mac-settings-sub"/>
+                <Label text="Host System Access: Prohibited (Strict Security)" styleClass="mac-settings-sub"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Done" styleClass="mac-btn-primary" onAction="#closeSettings" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+
+        <!-- ───────────────────────────────────────────────────────────
+             J. BOTTOM DOCK (Centered Floating Frosted Glass Bar)
+             ─────────────────────────────────────────────────────────── -->
+        <HBox alignment="CENTER" layoutX="0" layoutY="624" prefWidth="1200" mouseTransparent="false">
+            <HBox fx:id="dockContainer" alignment="CENTER" spacing="12" styleClass="mac-dock">
+                <padding><Insets top="5" right="12" bottom="5" left="12"/></padding>
+
+                <!-- 1. Finder -->
+                <VBox alignment="CENTER" spacing="2">
+                    <StackPane fx:id="dockFinder" styleClass="mac-dock-item" onMouseClicked="#toggleFinder">
+                        <StackPane prefWidth="44" prefHeight="44" styleClass="mac-icon-badge-blue">
+                            <SVGPath content="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-4-9c.6 0 1-.4 1-1s-.4-1-1-1-1 .4-1 1 .4 1 1 1zm8 0c.6 0 1-.4 1-1s-.4-1-1-1-1 .4-1 1 .4 1 1 1zm-4 5.5c2.3 0 3.8-1.3 4.2-2.5H7.8c.4 1.2 1.9 2.5 4.2 2.5z"
+                                     scaleX="1.2" scaleY="1.2" fill="#ffffff"/>
+                        </StackPane>
+                    </StackPane>
+                    <Circle fx:id="dotFinder" radius="2" fill="#38bdf8"/>
+                </VBox>
+
+                <!-- 2. Launchpad (Rocket) -->
+                <VBox alignment="CENTER" spacing="2">
+                    <StackPane fx:id="dockLaunchpad" styleClass="mac-dock-item" onMouseClicked="#toggleLaunchpad">
+                        <StackPane prefWidth="44" prefHeight="44" styleClass="mac-icon-badge-rocket">
+                            <SVGPath content="M13.13 2.06c-.14-.04-.29-.06-.44-.06-.32 0-.64.12-.88.35L8.5 5.66l-3.35.79c-.77.18-1.34.81-1.44 1.6l-.68 5.43 3.86 3.86 5.43-.68c.79-.1 1.42-.67 1.6-1.44l.79-3.35 3.31-3.31c.47-.47.47-1.23 0-1.7l-4.89-4.8c-.37-.36-.93-.45-1.45-.19z"
+                                     scaleX="1.2" scaleY="1.2" fill="#ffffff"/>
+                        </StackPane>
+                    </StackPane>
+                    <Circle radius="2" fill="transparent"/>
+                </VBox>
+
+                <!-- 3. Terminal -->
+                <VBox alignment="CENTER" spacing="2">
+                    <StackPane fx:id="dockTerminal" styleClass="mac-dock-item" onMouseClicked="#toggleTerminal">
+                        <StackPane prefWidth="44" prefHeight="44" styleClass="mac-app-icon-black">
+                            <Label text="&gt;_" styleClass="mac-app-icon-text"/>
+                        </StackPane>
+                    </StackPane>
+                    <Circle fx:id="dotTerminal" radius="2" fill="#38bdf8"/>
+                </VBox>
+
+                <!-- 4. File Explorer (Blue Folder) -->
+                <VBox alignment="CENTER" spacing="2">
+                    <StackPane fx:id="dockFiles" styleClass="mac-dock-item" onMouseClicked="#openFinder">
+                        <StackPane prefWidth="44" prefHeight="44">
+                            <SVGPath content="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
+                                     scaleX="1.6" scaleY="1.6" fill="#38bdf8"/>
+                        </StackPane>
+                    </StackPane>
+                    <Circle radius="2" fill="transparent"/>
+                </VBox>
+
+                <!-- 5. Settings (Gear) -->
+                <VBox alignment="CENTER" spacing="2">
+                    <StackPane fx:id="dockSettings" styleClass="mac-dock-item" onMouseClicked="#openSettings">
+                        <StackPane prefWidth="44" prefHeight="44" styleClass="mac-app-icon-gear">
+                            <SVGPath content="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"
+                                     scaleX="1.1" scaleY="1.1" fill="#ffffff"/>
+                        </StackPane>
+                    </StackPane>
+                    <Circle radius="2" fill="transparent"/>
+                </VBox>
+
+                <!-- 6. Browser / Chrome (Multi-colored circle) -->
+                <VBox alignment="CENTER" spacing="2">
+                    <StackPane fx:id="dockBrowser" styleClass="mac-dock-item" onMouseClicked="#showAboutDialog">
+                        <StackPane prefWidth="44" prefHeight="44" styleClass="mac-icon-badge-chrome">
+                            <Circle radius="18" fill="#eab308"/>
+                            <Circle radius="9" fill="#0284c7"/>
+                        </StackPane>
+                    </StackPane>
+                    <Circle radius="2" fill="transparent"/>
+                </VBox>
+
+                <!-- 7. About OSLabX (Purple i) -->
+                <VBox alignment="CENTER" spacing="2">
+                    <StackPane fx:id="dockAbout" styleClass="mac-dock-item" onMouseClicked="#showAboutDialog">
+                        <StackPane prefWidth="44" prefHeight="44" styleClass="mac-app-icon-purple">
+                            <Label text="i" styleClass="mac-app-icon-i"/>
+                        </StackPane>
+                    </StackPane>
+                    <Circle radius="2" fill="transparent"/>
+                </VBox>
+
+                <!-- Separator line -->
+                <Pane prefWidth="1" minWidth="1" maxWidth="1" prefHeight="42" styleClass="mac-dock-sep"/>
+
+                <!-- 8. Trash -->
+                <VBox alignment="CENTER" spacing="2">
+                    <StackPane fx:id="dockTrash" styleClass="mac-dock-item" onMouseClicked="#openTrash">
+                        <StackPane prefWidth="44" prefHeight="44" styleClass="mac-icon-badge-trash">
+                            <SVGPath content="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+                                     scaleX="1.1" scaleY="1.1" fill="#ffffff"/>
+                        </StackPane>
+                    </StackPane>
+                    <Circle radius="2" fill="transparent"/>
+                </VBox>
+            </HBox>
+        </HBox>
+
+    </Pane>
+
+</StackPane>
